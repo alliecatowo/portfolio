@@ -24,7 +24,7 @@ for key, basename in (("Charter", "bchr8a"), ("CharterBold", "bchb8a")):
 W, H = 612, 792
 LEFT, RIGHT = 56.7, 555.3
 INDENT = LEFT + 10
-BODY = 10
+BODY = 10.5
 REGULAR, BOLD = "Charter", "CharterBold"
 
 c = canvas.Canvas(sys.stdout.buffer, pagesize=(W, H), pageCompression=1, invariant=1)
@@ -89,8 +89,8 @@ def bullet(txt, y):
     text("•", LEFT + .4, y, size=9)
     for line in wrap(txt, RIGHT - INDENT):
         text(line, INDENT, y)
-        y += 11.8
-    return y + 1.1
+        y += 12.6
+    return y + 5.1
 
 centered("Allison Coleman", 75.1, 24.9)
 centered_links([
@@ -102,55 +102,45 @@ centered_links([
 centered_links([("github.com/alliecatowo", "https://github.com/alliecatowo")], 116.0)
 
 y = section("Skills", 134.9)
-label_value("Languages:", " Python, TypeScript, Vue, React, Go, SQL, HTML/CSS, C/C++, Rust, JavaScript, Bash", LEFT, y)
-y += 17.6
-label_value("Technologies:", " Google Vertex AI, Claude API/Code, Google Firebase, LangGraph/LangChain, Haystack,", LEFT, y)
-for line in [
-    "LlamaIndex, n8n, FastAPI, Nuxt 4, Terraform, Zapier, Qdrant, GCP, Docker, Supabase, PostgreSQL, CI/CD, ETL",
-    "pipelines, RAG systems, Tailwind CSS, Kubernetes, OAuth, GitHub Actions, Figma, Linear, GitLab, Asana",
+for label, details in [
+    ("Languages:", " TypeScript, Rust, Python, SQL"),
+    ("Backend and infrastructure:", " NestJS, Kafka, PostgreSQL, Docker, Kubernetes, CI/CD"),
+    ("Agent tooling:", " MCP, WebMCP, Codex, Claude Code"),
 ]:
-    y += 12
-    text(line, LEFT, y)
+    label_value(label, details, LEFT, y)
+    y += 14.3
 
-y = section("Experience", y + 22.4)
+y = section("Experience", y + 8.0)
 y = row("Backend Software Engineer II", ", Hinge Health – San Francisco Bay Area", "February 2026 – Present", y)
-y = bullet("Build distributed backend services with NestJS and Kafka, and contribute to agentic workflows.", y)
-y = row("Software Engineer III", ", Parsec Education – Fresno, CA", "Dec 2021 – Sep 2025", y + 2.0)
 for item in [
-    "Core engineer during the company’s formative stage; architected and deployed every core system from MVP through production, forming the backbone for future product and data teams.",
-    "Implemented containerized micro-services and cost-optimized cloud pipelines, cutting operational overhead by thousands per month.",
-    "Mentored junior devs and interns, building a “strike-team” culture for rapid iteration and proof-of-concept delivery.",
-    "Architected data-ingestion pipelines that processed thousands of documents and media files into searchable, structured formats.",
-    "Built AI-assisted research tools that integrated retrieval-augmented generation (RAG), vector search, and custom transformers to surface critical evidence and insights.",
-    "Developed interactive dashboards and document-rendering systems that transformed raw data into clean, human-readable visual reports.",
-    "Deployed security-first architectures for sensitive datasets, including IAM policies, encrypted storage, and compliance-aligned access control.",
-    "Developed agentic AI to interact with data from multiple internal data lakes, while protecting sensitive PII.",
+    "Migrated NestJS services into a monorepo, improved CI and test concurrency, and built developer tooling.",
+    "Built an internal agent plugin marketplace and helped move engineering workflows from Cursor to Claude Code and Codex.",
+    "Audited and corrected authorization guards across API endpoints and implemented a Kafka dead-letter queue.",
+    "Supported backend launch work for peri-surgical and migraine programs in collaboration with cross-functional teams.",
 ]:
     y = bullet(item, y)
 
-y = section("Projects", y + 9.5)
-y = row("JupyterLite WebMCP", " — 2026 OpenAI WebMCP Challenge winner", "Project and demo", y,
-        "https://allisons.dev/projects/jupyterlite-webmcp/")
-y = bullet("Co-built with Juan Mendoza; one of 10 winning projects. Exposes 22 tools to browser agents in live notebooks and rejects stale edits that would overwrite newer human changes.", y)
-y = row("Legalease", "", "legal-ease.app", y + 1.4, "https://legal-ease.app/")
+y = row("Software Engineer III", ", Parsec Education – Fresno, CA", "Dec 2021 – Sep 2025", y + 6.0)
 for item in [
-    "Developed a fully self-hosted legal service to manage case discovery with local LLM integrations.",
-    "Created optical character recognition software to identify individuals in case discovery documents.",
-    "Integrated speaker detection with Whisper, Pyannote, and spaCy to create transcripts of case discovery videos and audio.",
-    "Built for scalability and management of 20+ terabytes of case discovery.",
-    "Developed a user-friendly UI using Vue and Nuxt.",
-]:
-    y = bullet(item, y)
-y = row("Shrike Publishing", "", "", y + 1.8)
-for item in [
-    "Reduced site management cost for a small business from $45 per month to $0 per month.",
-    "Developed a small-business website with a user-friendly content management system in Nuxt Content Studio.",
+    "Early engineer who architected and deployed core application systems from MVP through production.",
+    "Built containerized services and optimized cloud pipelines, reducing operating costs by thousands of dollars per month.",
+    "Built ingestion pipelines that processed thousands of documents and media files; implemented IAM policies, encrypted storage, and access controls for sensitive datasets.",
 ]:
     y = bullet(item, y)
 
-y = section("Education", y + 9.5)
-y = row("California State University, Monterey Bay", ", Major in Computer Science", "Aug 2018 – May 2021", y)
-y = bullet("Coursework: Software Architecture, Machine Learning Algorithms, Data Science, Web Development.", y)
+y = section("Projects", y + 14.0)
+y = row("JupyterLite WebMCP", " — 2026 OpenAI WebMCP Challenge winner", "Devpost", y,
+        "https://devpost.com/software/jupyterlite-webmcp")
+y = bullet("Co-built with Juan Mendoza; one of 10 winners. Exposed 22 browser-local tools for live notebooks, with reviewable edits and stale-write checks that protect newer human changes.", y)
+
+y = row("Lumen", "", "GitHub", y + 4.0, "https://github.com/alliecatowo/lumen")
+y = bullet("Built a statically typed, Markdown-native language in Rust for agent workflows, with capability grants, effect tracking, and a WebAssembly playground.", y)
+
+y = row("Ticketmaster", "", "Project", y + 4.0, "https://allisons.dev/projects/ticket-master/")
+y = bullet("Prototyped a Rust coding-agent runtime with background workers, human review, and an append-only SQLite event log.", y)
+
+y = section("Education", y + 14.0)
+y = row("California State University, Monterey Bay", ", Computer Science", "Aug 2018 – May 2021", y)
 y = bullet("Concentration: Software Engineering.", y)
 assert y <= H - 40, f"Content overflow: {y:.1f} pt"
 c.showPage()
