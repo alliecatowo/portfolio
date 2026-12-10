@@ -11,7 +11,7 @@
           <li><a class="underline" href="https://github.com/alliecatowo">GitHub</a></li>
           <li><a class="underline" href="https://www.linkedin.com/in/allie-cat/">LinkedIn</a></li>
         </ul>
-        <a class="inline-flex items-center gap-2 font-semibold underline" href="/Allison-Coleman-Resume.pdf">
+        <a class="inline-flex items-center gap-2 font-semibold underline" href="/Allison-Coleman-Resume.pdf" download>
           <UIcon name="i-lucide-file-down" class="size-4" aria-hidden="true" />
           Download résumé (PDF)
         </a>
@@ -22,7 +22,7 @@
         <p>
           <strong>OpenAI WebMCP Challenge winner (2026).</strong>
           Co-built <NuxtLink class="underline" to="/projects/jupyterlite-webmcp/">JupyterLite WebMCP</NuxtLink>
-          with Juan Mendoza, one of 10 winning projects. The browser-native extension gives agents
+          with Juan Mendoza. JupyterLite WebMCP was one of 10 winning projects. The extension gives agents
           22 tools for working in a live notebook and rejects stale edits instead of overwriting newer human changes.
         </p>
       </section>
