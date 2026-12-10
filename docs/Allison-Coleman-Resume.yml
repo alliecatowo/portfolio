@@ -1,0 +1,108 @@
+# Reconstructed source, not the original RenderCV YAML.
+# RenderCV's current layout differs slightly from the historical LaTeX PDF.
+# To regenerate the exact portfolio PDF instead, see scripts/build-resume.py.
+# Run: rendercv render Allison-Coleman-Resume.yml
+cv:
+  name: Allison Coleman
+  location: San Francisco Bay Area
+  email: me@allisons.dev
+  website: https://allisons.dev/
+  social_networks:
+    - network: LinkedIn
+      username: allie-cat
+    - network: GitHub
+      username: alliecatowo
+  sections:
+    Skills:
+      - label: Languages
+        details: Python, TypeScript, Vue, React, Go, SQL, HTML/CSS, C/C++, Rust, JavaScript, Bash
+      - label: Technologies
+        details: Google Vertex AI, Claude API/Code, Google Firebase, LangGraph/LangChain, Haystack, LlamaIndex, n8n, FastAPI, Nuxt 4, Terraform, Zapier, Qdrant, GCP, Docker, Supabase, PostgreSQL, CI/CD, ETL pipelines, RAG systems, Tailwind CSS, Kubernetes, OAuth, GitHub Actions, Figma, Linear, GitLab, Asana
+    Experience:
+      - company: Hinge Health
+        position: Backend Software Engineer II
+        location: San Francisco Bay Area
+        date: February 2026 – Present
+        highlights:
+          - Build distributed backend services with NestJS and Kafka, and contribute to agentic workflows.
+      - company: Parsec Education
+        position: Software Engineer III
+        location: Fresno, CA
+        date: Dec 2021 – Sep 2025
+        highlights:
+          - "Core engineer during the company’s formative stage; architected and deployed every core system from MVP through production, forming the backbone for future product and data teams."
+          - "Implemented containerized micro-services and cost-optimized cloud pipelines, cutting operational overhead by thousands per month."
+          - "Mentored junior devs and interns, building a “strike-team” culture for rapid iteration and proof-of-concept delivery."
+          - "Architected data-ingestion pipelines that processed thousands of documents and media files into searchable, structured formats."
+          - "Built AI-assisted research tools that integrated retrieval-augmented generation (RAG), vector search, and custom transformers to surface critical evidence and insights."
+          - "Developed interactive dashboards and document-rendering systems that transformed raw data into clean, human-readable visual reports."
+          - "Deployed security-first architectures for sensitive datasets, including IAM policies, encrypted storage, and compliance-aligned access control."
+          - "Developed agentic AI to interact with data from multiple internal data lakes, while protecting sensitive PII."
+    Projects:
+      - name: JupyterLite WebMCP
+        date: 2026 OpenAI WebMCP Challenge winner
+        highlights:
+          - Co-built with Juan Mendoza; one of 10 winning projects. Exposes 22 tools to browser agents in live notebooks and rejects stale edits that would overwrite newer human changes.
+          - "[Project and demo](https://allisons.dev/projects/jupyterlite-webmcp/)"
+      - name: Legalease
+        highlights:
+          - "Developed a fully self-hosted legal service to manage case discovery with local LLM integrations."
+          - "Created optical character recognition software to identify individuals in case discovery documents."
+          - "Integrated speaker detection with Whisper, Pyannote, and spaCy to create transcripts of case discovery videos and audio."
+          - "Built for scalability and management of 20+ terabytes of case discovery."
+          - "Developed a user-friendly UI using Vue and Nuxt."
+      - name: Shrike Publishing
+        highlights:
+          - "Reduced site management cost for a small business from $45 per month to $0 per month."
+          - "Developed a small-business website with a user-friendly content management system in Nuxt Content Studio."
+    Education:
+      - institution: California State University, Monterey Bay
+        area: Major in Computer Science
+        date: Aug 2018 – May 2021
+        highlights:
+          - "Coursework: Software Architecture, Machine Learning Algorithms, Data Science, Web Development."
+          - "Concentration: Software Engineering."
+design:
+  theme: classic
+  page:
+    size: us-letter
+    top_margin: 0.78in
+    bottom_margin: 0.72in
+    left_margin: 0.79in
+    right_margin: 0.79in
+    show_footer: false
+    show_top_note: false
+  colors:
+    body: black
+    name: black
+    connections: black
+    section_titles: black
+    links: black
+  typography:
+    alignment: left
+    font_family: XCharter
+    font_size:
+      body: 10pt
+      name: 25pt
+      connections: 10pt
+      section_titles: 12pt
+    bold:
+      name: false
+      section_titles: true
+  header:
+    connections:
+      show_icons: false
+      display_urls_instead_of_usernames: true
+      separator: "|"
+  section_titles:
+    type: with_full_line
+    line_thickness: 0.4pt
+  sections:
+    show_time_spans_in: []
+  templates:
+    experience_entry:
+      main_column: |-
+        **POSITION**, COMPANY – LOCATION
+        SUMMARY
+        HIGHLIGHTS
+      date_and_location_column: DATE
