@@ -199,16 +199,18 @@ onMounted(() => {
   watch(() => [route.query.group, route.query.q], readQuery)
 })
 
-// "All" lists groups in theme order so related work clusters together;
-// within a group, `groupOrder` picks the lead, then the fetchProjects order.
-const orderedProjects = computed<Project[]>(() => {
+// Within each group, keep the existing theme-specific order.
+const groupedProjects = computed<Project[]>(() => {
   const list = projects.value ?? []
   return groups.value.flatMap(g => sortProjectsInGroup(list.filter(p => projectGroupOf(p.group).key === g.key)))
 })
 
+const orderedProjects = computed(() => prioritizePortfolioProjects(groupedProjects.value))
+
 const visibleProjects = computed<Project[]>(() => {
   const q = search.value.trim().toLowerCase()
-  return orderedProjects.value
+  const list = activeGroup.value === 'all' && !q ? orderedProjects.value : groupedProjects.value
+  return list
     .filter(p => activeGroup.value === 'all' || projectGroupOf(p.group).key === activeGroup.value)
     .filter(p => !q || [p.title, p.description, ...(p.technologies ?? []), ...(p.tags ?? [])]
       .some(v => typeof v === 'string' && v.toLowerCase().includes(q)))

@@ -39,7 +39,7 @@ export function useContent() {
    * Sorted by explicit `order` ascending (projects without one go last),
    * then featured first, then newest first. Sorting happens in JS because
    * the query builder can't express "nulls last"; the limit is applied
-   * after sorting.
+   * after sorting (the homepage also leads with its curated projects).
    */
   async function fetchProjects(limit?: number, featured?: boolean) {
     const query = queryCollection('projects')
@@ -51,7 +51,8 @@ export function useContent() {
     }
 
     const projects = sortProjects(await query.all())
-    return limit ? projects.slice(0, limit) : projects
+    const ordered = featured ? prioritizePortfolioProjects(projects) : projects
+    return limit ? ordered.slice(0, limit) : ordered
   }
 
   /**
