@@ -65,8 +65,8 @@ hero:
       size: lg
       icon: i-lucide-mail
       iconPosition: leading
-    - label: Résumé
-      to: /resume/
+    - label: Résumé (PDF)
+      href: /Allison-Coleman-Resume.pdf
       color: primary
       variant: ghost
       size: lg

@@ -30,13 +30,13 @@
               <span aria-hidden="true">🏆</span>
               <span>{{ heroAward.label }}</span>
             </NuxtLink>
-            <NuxtLink
-              to="/resume/"
+            <a
+              href="/Allison-Coleman-Resume.pdf"
               class="inline-flex items-center gap-2 rounded-full border border-default px-4 py-2 text-sm md:text-base font-semibold text-highlighted hover:bg-elevated transition-colors"
             >
               <UIcon name="i-lucide-file-text" class="size-4" aria-hidden="true" />
-              Résumé
-            </NuxtLink>
+              Résumé (PDF)
+            </a>
           </div>
           <div v-if="heroNote?.keys?.length" class="mt-8 text-sm text-muted" role="note" aria-label="Keyboard shortcut">
             <span class="inline-flex items-center gap-2">
