@@ -249,10 +249,6 @@ href="https://x.com/AllieCatOwO" target="_blank" rel="noopener noreferrer"
             <p class="text-muted">Yes, especially if it involves agents in the browser or tools for developers. Send the link and your idea.</p>
           </UCard>
           <UCard variant="outline" class="backdrop-blur-sm bg-white/10 dark:bg-gray-900/10 border-white/20 dark:border-gray-700/20">
-            <h3 class="font-semibold mb-2 text-primary">Are you available for freelance work or a new role?</h3>
-            <p class="text-muted">Not right now. I'm happily at Hinge Health. Collaborations and side projects are a different story.</p>
-          </UCard>
-          <UCard variant="outline" class="backdrop-blur-sm bg-white/10 dark:bg-gray-900/10 border-white/20 dark:border-gray-700/20">
             <h3 class="font-semibold mb-2 text-primary">What do you build with?</h3>
             <p class="text-muted">TypeScript, Vue and Nuxt, Rust, Python and Go, mostly around agents, developer tools and languages. The About page has more.</p>
           </UCard>
