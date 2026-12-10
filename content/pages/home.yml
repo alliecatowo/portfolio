@@ -87,7 +87,7 @@ hero:
 layout: home
 projects:
   title: Selected work
-  description: Recent things I've built and shipped.
+  description: A selection of my work across web agents, runtimes and developer tools.
   cta:
     label: All projects
     to: /projects/
