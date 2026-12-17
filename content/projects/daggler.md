@@ -2,7 +2,7 @@
 title: Daggler
 date: 2026-06-03
 demo: https://alliecatowo.github.io/daggler/plugin/
-description: Investigate a failed GitHub Actions attempt in ChatGPT, open the YAML that ran, and review a repair in a private draft. Built with Skye Welch.
+description: Watch Allison Coleman and Skye Welch trace a failed GitHub Actions step in ChatGPT, edit the workflow in a private draft, and review the YAML diff.
 docs: https://alliecatowo.github.io/daggler/
 featured: false
 github: https://github.com/alliecatowo/daggler
@@ -11,7 +11,7 @@ image: /images/projects/daggler/card.webp
 imageAlt: Daggler grading an AI triage-agent workflow F for security, flagging untrusted issue text passed into the agent's prompt and agent output being executed.
 seo:
   title: "Daggler: reviewing GitHub Actions repairs in ChatGPT"
-  description: Investigate a failed GitHub Actions attempt in ChatGPT, open the YAML that ran, and review a repair in a private draft. Built with Skye Welch.
+  description: Watch Allison Coleman and Skye Welch trace a failed GitHub Actions step in ChatGPT, edit the workflow in a private draft, and review the YAML diff.
 slug: daggler
 status: published
 tags:
@@ -35,11 +35,17 @@ technologies:
 
 For the Built for ChatGPT hackathon, [Allison Coleman](https://www.linkedin.com/in/allie-cat/) and [Skye Welch](https://www.linkedin.com/in/skye-w-756a3a251/) built a way to take a failed GitHub Actions step straight into a repair conversation. Pick the run attempt, open the workflow YAML at its commit, then select the job or step you want ChatGPT to change.
 
+### Watch the 90-second demo
+
+:daggler-walkthrough
+
+[Watch on the Daggler site](https://alliecatowo.github.io/daggler/plugin/#demo-heading).
+
 In the walkthrough, a sandbox step deliberately exits with code 1. ChatGPT replaces that line with a check that the fixture is ready. We run actionlint, reopen the private draft, and review the exact YAML diff. The historical run stays failed. Running the edited commit on GitHub is a separate step.
 
 We submitted Daggler 0.1.5 to the ChatGPT Marketplace. Review is pending. We’re targeting December 25, 2026, subject to approval. Once it’s listed, search for Daggler in the ChatGPT Marketplace, add it to ChatGPT, and connect GitHub to work with your repositories.
 
-[Explore the ChatGPT plugin](https://alliecatowo.github.io/daggler/plugin/) or [watch the captioned walkthrough](https://alliecatowo.github.io/daggler/plugin/#demo-heading).
+[Explore the ChatGPT plugin](https://alliecatowo.github.io/daggler/plugin/).
 
 The plugin uses the PolyForm Small Business License 1.0.0. The [original editor](https://alliecatowo.github.io/daggler/app/editor/) is MIT-licensed.
 
