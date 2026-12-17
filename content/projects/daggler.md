@@ -33,7 +33,7 @@ technologies:
 
 ## Daggler for ChatGPT
 
-For the Built for ChatGPT hackathon, [Skye Welch](https://www.linkedin.com/in/skye-w-756a3a251/) and I built a way to take a failed GitHub Actions step straight into a repair conversation. Pick the run attempt, open the workflow YAML at its commit, then select the job or step you want ChatGPT to change.
+For the Built for ChatGPT hackathon, [Allison Coleman](https://www.linkedin.com/in/allie-cat/) and [Skye Welch](https://www.linkedin.com/in/skye-w-756a3a251/) built a way to take a failed GitHub Actions step straight into a repair conversation. Pick the run attempt, open the workflow YAML at its commit, then select the job or step you want ChatGPT to change.
 
 In the walkthrough, a sandbox step deliberately exits with code 1. ChatGPT replaces that line with a check that the fixture is ready. We run actionlint, reopen the private draft, and review the exact YAML diff. The historical run stays failed. Running the edited commit on GitHub is a separate step.
 
