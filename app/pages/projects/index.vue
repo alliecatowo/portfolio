@@ -201,11 +201,15 @@ onMounted(() => {
 
 // Within each group, keep the existing theme-specific order.
 const groupedProjects = computed<Project[]>(() => {
-  const list = projects.value ?? []
+  const list = (projects.value ?? []).map(project => project.slug === 'daggler'
+    ? { ...project, title: 'Daggler for ChatGPT' }
+    : project)
   return groups.value.flatMap(g => sortProjectsInGroup(list.filter(p => projectGroupOf(p.group).key === g.key)))
 })
 
-const orderedProjects = computed(() => prioritizePortfolioProjects(groupedProjects.value))
+const orderedProjects = computed(() => prioritizePortfolioProjects(groupedProjects.value, [
+  'jupyterlite-webmcp', 'lumen', 'daggler', 'ticket-master'
+]))
 
 const visibleProjects = computed<Project[]>(() => {
   const q = search.value.trim().toLowerCase()
