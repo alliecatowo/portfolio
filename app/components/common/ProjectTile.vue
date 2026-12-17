@@ -9,7 +9,7 @@
   <UBlogPost
     :title="project.title"
     :image="image"
-    :to="`/projects/${project.slug}/`"
+    :to="project.slug === 'daggler' ? '/projects/daggler/#daggler-for-chatgpt' : `/projects/${project.slug}/`"
     :class="[
       'bg-elevated/40 ring-default/60 hover:bg-elevated/60 hover:ring-primary/60',
       feature && 'ring-primary/40 shadow-[0_10px_36px_rgba(236,72,153,0.12)]'
