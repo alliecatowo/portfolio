@@ -43,7 +43,7 @@ For the Built for ChatGPT hackathon, [Allison Coleman](https://www.linkedin.com/
 
 In the walkthrough, a sandbox step deliberately exits with code 1. ChatGPT replaces that line with a check that the fixture is ready. We run actionlint, reopen the private draft, and review the exact YAML diff. The historical run stays failed. Running the edited commit on GitHub is a separate step.
 
-We submitted Daggler 0.1.5 to the ChatGPT Marketplace. Review is pending. We’re targeting December 25, 2026, subject to approval. Once it’s listed, search for Daggler in the ChatGPT Marketplace, add it to ChatGPT, and connect GitHub to work with your repositories.
+We submitted Daggler 0.1.5 to the ChatGPT Marketplace. Review is pending. We’re targeting December 25, 2026, subject to approval. Follow the [current installation instructions](https://alliecatowo.github.io/daggler/plugin/#install) to try Daggler during review. Once listed, you can also find Daggler in the ChatGPT Marketplace, add it, and connect GitHub for repository features.
 
 [Explore the ChatGPT plugin](https://alliecatowo.github.io/daggler/plugin/).
 
