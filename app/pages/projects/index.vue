@@ -201,9 +201,7 @@ onMounted(() => {
 
 // Within each group, keep the existing theme-specific order.
 const groupedProjects = computed<Project[]>(() => {
-  const list = (projects.value ?? []).map(project => project.slug === 'daggler'
-    ? { ...project, title: 'Daggler for ChatGPT' }
-    : project)
+  const list = projects.value ?? []
   return groups.value.flatMap(g => sortProjectsInGroup(list.filter(p => projectGroupOf(p.group).key === g.key)))
 })
 
