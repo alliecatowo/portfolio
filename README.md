@@ -6,6 +6,8 @@
 [![CI](https://github.com/alliecatowo/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/alliecatowo/portfolio/actions/workflows/ci.yml)
 [![Built with Nuxt](https://img.shields.io/badge/Built%20with-Nuxt%204-00DC82.svg?logo=nuxt.js)](https://nuxt.com/)
 [![Managed with mise](https://img.shields.io/badge/Managed%20with-mise-FF6B6B.svg)](https://mise.jdx.dev/)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](./LICENSE)
+[![Content: CC BY-NC-ND 4.0](https://img.shields.io/badge/content-CC%20BY--NC--ND%204.0-lightgrey.svg)](./LICENSE-CONTENT)
 
 **🚀 [Production](https://allisons.dev) • 🧪 [Staging](https://allie-portfolio-project--staging-o21oschp.web.app)**
 
@@ -122,13 +124,7 @@ Optimized GitHub Actions workflow with intelligent caching and parallel executio
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes using conventional commits
-4. Push to your branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-All PRs are automatically validated with typecheck, linting, and preview deployments.
+Bug reports are the most useful contribution: open an [issue](https://github.com/alliecatowo/portfolio/issues/new/choose). For code changes, see [CONTRIBUTING.md](./CONTRIBUTING.md) for the setup and the checks CI runs. Everyone taking part is expected to follow the [Code of Conduct](./CODE_OF_CONDUCT.md), and security problems go through [private vulnerability reporting](./SECURITY.md).
 
 ## 📄 License
 
