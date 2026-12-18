@@ -5,6 +5,8 @@ description: A Go port of an existing TypeScript coding-agent CLI, rebuilt as a 
 featured: false
 github: https://github.com/alliecatowo/alliecode
 group: agent-systems-devtools
+image: /images/projects/alliecode/card.webp
+imageAlt: "AllieCode's Go terminal UI running locally with no model attached: an IDLE status bar, the ollama/llama3 default, an empty chat input and a footer with tokens, cost and session ID."
 seo:
   title: "AllieCode: a Go port of a coding-agent CLI"
   description: AllieCode is a Go port of a TypeScript coding-agent CLI with Anthropic, OpenAI, Gemini and Ollama providers. Its parity matrix marks most subsystems partial.

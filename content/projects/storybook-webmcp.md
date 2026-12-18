@@ -36,6 +36,10 @@ Storybook WebMCP is a Storybook addon that compiles the live stories, controls, 
 
 The screenshot above shows the Mealdrop Review story with the WebMCP panel: six tools, 16 capability changes this session, and its recent calls, one of which failed.
 
+![The deployed Storybook in a browser without WebMCP: the RestaurantCard story shows a Burger Kingdom card, and the WebMCP panel reports WebMCP unavailable, no tools registered, the compiler state and four suggested prompts.](/images/projects/storybook-webmcp/restaurant-card.webp)
+
+*In a browser without WebMCP, Storybook works as usual and the panel says so instead of failing.*
+
 ## Why it wasn't submitted
 
 It took an afternoon: about an hour of Claude Code with up to 13 agents running at once, then mostly Codex. Once it worked, her verdict that afternoon was that it was basically the Storybook MCP server again, only less powerful. An ordinary MCP server can already drive Storybook, so putting the tools in the page added very little.

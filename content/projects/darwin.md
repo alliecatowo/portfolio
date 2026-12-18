@@ -51,6 +51,10 @@ Most of the work is on the `harness-eval` branch, and it's mostly measurement: t
 - On cold-start single issues it made no difference.
 - On a larger overnight matrix across several repos (288 paired runs), darwin cost 138% more overall. It helped on SymPy and Matplotlib and hurt on Django. The cause, written up in the repo: about 300 lines of memory were being injected into every turn whether or not they were relevant, while the search index sat unused. The last commits switch to retrieving only memory that matches the task.
 
+![darwin's benchmark book on the harness-eval branch: the night matrix of 576 tasks, pooled +138% cost, and a per-repo table where darwin hurts on django, helps on matplotlib, is a wash on scikit-learn and helps a lot on sympy.](/images/projects/darwin/night-matrix.webp)
+
+*The night-matrix table from the repo's benchmark book, losses included.*
+
 ## Status
 
 Work in progress, built over three days at the end of August 2026 (25 commits, most of them on the evaluation branch). The Claude Code version hasn't been built. The [source is on GitHub](https://github.com/alliecatowo/claude-code-darwin), under the MIT license. The skills install as a Claude Code plugin (skills only, the harness port isn't built): run `/plugin marketplace add alliecatowo/claude-code-darwin`, then `/plugin install darwin@darwin`.

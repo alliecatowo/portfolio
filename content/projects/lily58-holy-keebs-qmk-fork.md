@@ -72,6 +72,10 @@ A maintained fork that backports and wires **Vial** into the Holykeebs tree whil
 - ✅ **Keymap diagram autogeneration**
 - ✅ **Debug + standard firmware flavors**
 
+![A Graphviz call graph of the Azoteq IQS5xx touchpad driver, from azoteq\_iqs5xx\_init and azoteq\_iqs5xx\_get\_report down to the I2C register reads and writes.](/images/projects/lily58-holy-keebs-qmk-fork/azoteq-callgraph.webp)
+
+*CI regenerates this call graph for the Azoteq touchpad driver, one of the HolyKeebs pointer drivers the fork keeps.*
+
 ---
 
 ## Architecture
