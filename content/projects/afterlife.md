@@ -7,7 +7,7 @@ featured: true
 github: https://github.com/alliecatowo/afterlife
 group: creative-coding
 image: /images/projects/afterlife/card.webp
-imageAlt: "AFTERLIFE's Time Sculpture: 165 recorded generations of the opening scene stacked in 3D, with each glider's path showing as an inclined beam."
+imageAlt: "AFTERLIFE in its light Ivory Plate theme, zoomed in on the opening scene: Life oscillators and still lifes colored by lineage on a cream grid, with the transport bar showing generation 86 and population 301."
 seo:
   title: "AFTERLIFE: Conway's Life with a time machine"
   description: "Conway's Life with a time machine: scrub history, fork alternate futures, sculpt time in 3D, and play in deterministic lockstep across tabs."

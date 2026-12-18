@@ -33,6 +33,10 @@ Plenty of tools turn TODO comments into new tickets. This one goes the other way
 
 Without any setup, anything shaped like `ABC-123` counts, which can produce the occasional false positive (`self-2` reads as `SELF-2`). Once you sign in, it fetches your workspace's real team keys and uses them as the allowlist.
 
+![The scanner demo on the Linear Lens docs site: sample code on the left, and on the right the same text with ENG-123, ENG-124 and ENG-130 highlighted as Problems, other references underlined as links, and a count of 7 references, 3 in the Problems panel.](/images/projects/linear-lens/scanner.webp)
+
+*The docs site runs the extension's own parser in the browser: only the TODO, FIXME and unchecked-task references become Problems.*
+
 ## Fast enough to leave on
 
 All the surfaces share one warm metadata cache. Every reference in a document goes out in a single batched GraphQL request, duplicate in-flight fetches are merged, and everything reads stale-while-revalidate, so hovers show up from cache right away and refresh in the background. That cache feeds a GitLens-style end-of-line annotation (`ENG-123 · In Progress · Fix the parser`), status-colored ticks on the scrollbar, and a blame hover that surfaces the issue mentioned in a line's last commit even when the code itself never mentions it.

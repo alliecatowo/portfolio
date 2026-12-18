@@ -60,6 +60,10 @@ Key capabilities:
 
 The goal: a firmware that’s developer-friendly but accessible enough for anyone to flash.
 
+![The base layer of the Sofle keymap, drawn by keymap-drawer: both halves with number, letter and modifier keys, a central arrow cluster, a mute key and the thumb row with the layer key.](/images/projects/zmk-sofle-hdock-fork/keymap-base-layer.webp)
+
+*The base layer, from the diagram CI redraws whenever the keymap changes.*
+
 ## Challenges
 
 Balancing flexibility with ease-of-use was the hardest part. I needed a firmware pipeline that supported three operating modes, auto-built diagrams, and multiple controller targets all without breaking ZMK’s upstream compatibility. Through trial, error, and automation, I built a CI/CD flow that generates, tests, and publishes firmware automatically whenever keymaps change.
