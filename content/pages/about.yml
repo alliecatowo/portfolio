@@ -65,6 +65,13 @@ hero:
       size: lg
       icon: i-lucide-mail
       iconPosition: leading
+    - label: Résumé
+      to: /resume/
+      color: primary
+      variant: ghost
+      size: lg
+      icon: i-lucide-file-text
+      iconPosition: leading
 journey:
   title: How I Got Here
   items:

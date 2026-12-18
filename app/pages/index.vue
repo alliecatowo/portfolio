@@ -21,15 +21,23 @@
           <p v-if="hero.description" class="text-xl md:text-2xl text-default max-w-3xl mx-auto">
             {{ hero.description }}
           </p>
-          <p v-if="heroAward" class="mt-6">
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
             <NuxtLink
+              v-if="heroAward"
               :to="heroAward.to"
               class="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-sm md:text-base font-semibold text-highlighted hover:bg-primary/20 transition-colors"
             >
               <span aria-hidden="true">🏆</span>
               <span>{{ heroAward.label }}</span>
             </NuxtLink>
-          </p>
+            <NuxtLink
+              to="/resume/"
+              class="inline-flex items-center gap-2 rounded-full border border-default px-4 py-2 text-sm md:text-base font-semibold text-highlighted hover:bg-elevated transition-colors"
+            >
+              <UIcon name="i-lucide-file-text" class="size-4" aria-hidden="true" />
+              Résumé
+            </NuxtLink>
+          </div>
           <div v-if="heroNote?.keys?.length" class="mt-8 text-sm text-muted" role="note" aria-label="Keyboard shortcut">
             <span class="inline-flex items-center gap-2">
               <span v-if="heroNote.prefix">{{ heroNote.prefix }}</span>

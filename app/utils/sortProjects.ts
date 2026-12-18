@@ -44,3 +44,15 @@ export function sortProjectsInGroup<T extends SortableProject>(projects: T[]): T
     .sort((a, b) => (rank(a.p) - rank(b.p)) || (a.i - b.i))
     .map(({ p }) => p)
 }
+
+/** Lead the public portfolio with the selected projects. Keep the
+ * existing relative order of everything else. */
+export function prioritizePortfolioProjects<T extends { slug?: string | null }>(
+  projects: T[],
+  pins = ['jupyterlite-webmcp', 'lumen', 'ticket-master']
+): T[] {
+  return [
+    ...pins.flatMap(slug => projects.filter(project => project.slug === slug)),
+    ...projects.filter(project => !pins.includes(project.slug ?? ''))
+  ]
+}
