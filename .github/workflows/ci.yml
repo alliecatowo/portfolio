@@ -235,10 +235,10 @@ jobs:
           fi
 
   # Summary job to report overall CI status. This is the required check, so it always runs.
-  # Skipped jobs (content-only PRs skip typecheck/lint) count as passing; failure or cancelled fails it.
+  # Content-only PRs skip code checks and Lighthouse. Pushes skip the PR-only audit.
   ci-success:
     if: always()
-    needs: [changes, typecheck, lint, validate-content, commitlint]
+    needs: [changes, typecheck, lint, validate-content, commitlint, lighthouse]
     runs-on: ubuntu-latest
     steps:
       - name: Check all jobs
