@@ -12,7 +12,7 @@ seo:
   title: "CouchCircle: a cozy real-time watch party"
   description: "A cozy real-time watch party: synced YouTube, direct video, and P2P screen share in a shared living room with a queue and one remote."
 slug: couchcircle
-status: published
+status: draft
 tags:
   - social
   - realtime
