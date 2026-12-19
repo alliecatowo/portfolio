@@ -59,4 +59,4 @@ Leaving is a first-class command. `morb migrate --to` copies images and volumes 
 
 The initial build landed about 490 commits over six days (August 2 to 7, 2026) with four specialized agents: an engine developer, a macOS developer, a parity tester and a taste reviewer. Development included a live parity audit and a "truthfulness pass" to rewrite docs whose claims had outrun the code.
 
-Source is on [GitHub](https://github.com/alliecatowo/morbstack) and documentation is on the [Morbstack docs site](https://alliecatowo.github.io/morbstack/). Apache-2.0 licensed; not affiliated with Docker or OrbStack, despite the name.
+Source is on [GitHub](https://github.com/alliecatowo/morbstack) and documentation is on the [Morbstack docs site](https://alliecatowo.github.io/morbstack/). There are more screenshots and recordings in the [gallery](https://github.com/alliecatowo/morbstack/tree/main/docs/gallery). Apache-2.0 licensed; not affiliated with Docker or OrbStack, despite the name.
