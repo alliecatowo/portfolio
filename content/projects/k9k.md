@@ -61,4 +61,4 @@ brew install --cask alliecatowo/tap/k9k
 
 To build from source you need macOS 26, Xcode 26 and mise, and the repo can stand up a disposable Kind cluster with seeded workloads.
 
-The [source is on GitHub](https://github.com/alliecatowo/k9k). MIT licensed.
+The [source is on GitHub](https://github.com/alliecatowo/k9k). MIT licensed, apart from the parts derived from Apple's Landmarks sample code, which keep Apple's sample-code license.

@@ -3,7 +3,6 @@ title: ApprovaBot
 date: 2026-12-17
 description: "A hosted GitHub App that runs Claude Code on each pull request and leaves a review that counts: it approves, or asks for changes."
 featured: false
-github: https://github.com/alliecatowo/claude-review-gate-action
 group: agent-systems-devtools
 image: /images/projects/approvabot/card.webp
 imageAlt: "A GitHub review by approvabot requesting changes: 4 issues on 8 files, with an Important finding about an unpatched copy path and a smaller Nit."
@@ -27,9 +26,9 @@ technologies:
 
 ApprovaBot is a GitHub App that runs Claude Code's own `/code-review` on a pull request and posts the result as `approvabot[bot]`. If it finds nothing important, it approves. If it does, it requests changes. On a branch that requires a review, that verdict decides whether the pull request can merge.
 
-![A review by approvabot requesting changes on a Glassy pull request: it found a copy path the fix had missed, and listed a smaller nit below it.](/images/projects/approvabot/card.webp)
+![An inline ApprovaBot comment on a changed line of Rust, marked Nit: a per-frame check builds the whole selection string, with a suggested cheaper call.](/images/projects/approvabot/inline-finding.webp)
 
-*A real review on [a Glassy pull request](https://github.com/alliecatowo/glassy/pull/111): the change fixed a crash in one copy path, and the review found another that still had it.*
+*One of the inline comments from a real review on [a Glassy pull request](https://github.com/alliecatowo/glassy/pull/111). The same review requested changes, because the fix for a crash had missed a second copy path.*
 
 ## Nothing custom in the review
 
