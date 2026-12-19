@@ -1,10 +1,13 @@
 name: Dependabot auto-merge
 
-# Pattern from GitHub's docs ("Automating Dependabot with GitHub Actions"). pull_request_target gives
-# Dependabot PRs a token that can merge; it never checks out or runs the PR's code, only reads
-# Dependabot's metadata. `gh pr merge --auto` waits for the required `ci-success` check, so nothing
-# merges until CI is green.
-on: pull_request_target
+# Patch and minor updates are set to auto-merge; GitHub merges them only once
+# the branch's rulesets pass. This workflow never approves: the review comes
+# from elsewhere (ApprovaBot or a person). It runs on pull_request because
+# pull_request_target is blocked by default on public repositories. Dependabot's
+# token is read-only by default; the permissions key below raises it (GitHub
+# docs: "Troubleshooting Dependabot on GitHub Actions"). No PR code is checked
+# out or run.
+on: pull_request
 
 permissions:
   contents: write
@@ -13,7 +16,7 @@ permissions:
 jobs:
   dependabot:
     runs-on: ubuntu-latest
-    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'alliecatowo/portfolio'
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.actor == 'dependabot[bot]' && github.repository == 'alliecatowo/portfolio'
     steps:
       - name: Fetch Dependabot metadata
         id: metadata
