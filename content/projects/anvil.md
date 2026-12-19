@@ -5,6 +5,8 @@ description: "A native SwiftUI workspace for agent-driven development on macOS: 
 featured: false
 github: https://github.com/alliecatowo/anvil
 group: agent-systems-devtools
+image: /images/projects/anvil/card.webp
+imageAlt: Anvil's review space with a side-by-side diff of an auth handler from the demo project, beside pending and completed reviews
 seo:
   description: "A native SwiftUI workspace for agent-driven development on macOS: tickets, agent sessions, review and shipping in one app. Ambitious and mid-rebuild."
   title: "Anvil: a SwiftUI agent workspace for macOS"
