@@ -9,130 +9,115 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](./LICENSE)
 [![Content: CC BY-NC-ND 4.0](https://img.shields.io/badge/content-CC%20BY--NC--ND%204.0-lightgrey.svg)](./LICENSE-CONTENT)
 
-**🚀 [Production](https://allisons.dev) • 🧪 [Staging](https://allie-portfolio-project--staging-o21oschp.web.app)**
+**[Production](https://allisons.dev) · [Staging](https://allie-portfolio-project--staging-o21oschp.web.app)**
 
-_A modern developer portfolio built with Nuxt 4, showcasing software engineering projects and technical expertise._
+_A developer portfolio built with Nuxt 4, showcasing software engineering projects, blog posts, and WebMCP agentic browsing._
+
+<br>
+
+<img src="public/images/og/default.png" alt="Allison Coleman — Agent systems, developer tools, languages & runtimes (allisons.dev)" width="840">
 
 </div>
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
-- **Node.js** 22.x or later
-- **pnpm** 9.x or later
+- **Node.js** 22.x or later (`mise.toml` pins Node 24)
+- **pnpm** 10.x (`packageManager: pnpm@10.34.5`)
 - **Git**
-- (Optional) **mise** for automatic tool version management
+- (Optional) **[mise](https://mise.jdx.dev/)** for automatic tool version management
 
 ### Installation
 
 ```bash
-# Clone the repository
 git clone https://github.com/alliecatowo/portfolio.git
 cd portfolio
 
-# Install dependencies using pnpm
 pnpm install
-
-# Start the development server
 pnpm dev
 ```
 
-The application will be available at http://localhost:3000
+The application will be available at `http://localhost:3000`.
 
 ### Development Commands
 
 ```bash
-# Start development server
-pnpm dev
-
-# Build for production
-pnpm build
-
-# Generate static site
-pnpm generate
-
-# Preview production build
-pnpm preview
-
-# Type checking
-pnpm typecheck
-
-# Linting
-pnpm lint
-pnpm lint:fix
+pnpm dev                   # Start development server
+pnpm build                 # Build for production
+pnpm generate              # Generate static site
+pnpm preview               # Preview production build
+pnpm typecheck             # Type checking (nuxi typecheck)
+pnpm lint                  # ESLint
+pnpm lint:fix              # ESLint with autofix
+pnpm validate:content      # Validate content/ front matter & descriptions
+pnpm content:format:check  # Verify Nuxt Studio markdown round-trip formatting
 ```
 
-## 🏗️ Tech Stack
+## Tech Stack
 
 - **Framework**: [Nuxt 4](https://nuxt.com/) with Vue 3 and TypeScript
-- **Content Management**: [@nuxt/content](https://content.nuxt.com/) with native SQLite backend
-- **Styling**: [@nuxt/ui](https://ui.nuxt.com/) (TailwindCSS-based component library)
-- **Deployment**: [Firebase Hosting](https://firebase.google.com/products/hosting) with channel-based environments
-- **CI/CD**: GitHub Actions with automated preview, staging, and production deployments
-- **Tool Management**: [mise](https://mise.jdx.dev/) for automatic Node.js and pnpm version management
-- **Package Manager**: [pnpm](https://pnpm.io/) with workspaces and optimized caching
-- **Code Quality**: ESLint, Prettier, Husky pre-commit hooks, lint-staged
+- **Content Management**: [@nuxt/content](https://content.nuxt.com/) (SQLite-backed) + [Nuxt Studio](https://nuxt.studio/)
+- **Styling**: [@nuxt/ui](https://ui.nuxt.com/) + Tailwind CSS v4
+- **Media**: [@nuxt/image](https://image.nuxt.com/) with Sharp
+- **Deployment**: [Firebase Hosting](https://firebase.google.com/products/hosting) with preview, staging, and live channels (plus optional Studio Cloud Function)
+- **CI/CD**: GitHub Actions with content-only fast paths, Lighthouse CI, and automated preview/staging/production deploys
+- **Tool Management**: [mise](https://mise.jdx.dev/) and [pnpm](https://pnpm.io/)
+- **Code Quality**: ESLint, Prettier, Commitlint, and Lefthook git hooks
 
-## 📁 Project Structure
+## Project Structure
 
-```
+```text
 portfolio/
-├── app/                    # Nuxt 4 application
-│   ├── components/        # Vue components
-│   ├── content/          # Markdown content files
-│   ├── layouts/          # Page layouts
-│   ├── pages/           # File-based routing
-│   ├── public/          # Static assets
-│   └── utils/           # Utilities and helpers
-├── .github/             # CI/CD workflows
-└── firebase.json       # Firebase hosting config
+├── app/                # Nuxt 4 application (components, composables, layouts, pages, utils)
+├── content/            # Markdown content (blog/, projects/, pages/, globals/)
+├── public/             # Static assets and pre-generated images
+├── server/             # Nitro server routes and utilities
+├── scripts/            # Content validation, SEO, image, and WebMCP checks
+├── modules/            # Custom Nuxt modules
+├── .github/            # CI/CD workflows
+└── firebase.json       # Firebase Hosting and Studio rewrites
 ```
 
-## ✨ Features
+## Features & Performance
 
-- **Static Site Generation** with ISR (Incremental Static Regeneration)
-- **Content Management** using file-based Markdown with @nuxt/content
-- **Responsive Design** with modern UI components
-- **SEO Optimized** with automatic sitemap and meta tags
-- **Performance Focused** with image optimization and caching
-- **Type Safe** with full TypeScript integration
+- **Static Site Generation** with client payload extraction and strict hash-based CSP
+- **File-based Content** with `@nuxt/content`, schema validation (`content.config.ts`), and Nuxt Studio support
+- **WebMCP Support** tested in CI (`pnpm test:webmcp`)
+- **SEO & Accessibility** via `@nuxtjs/sitemap`, `@nuxtjs/robots`, `pa11y`, `axe-core`, and Lighthouse CI (`100/100/100/100` mobile scores):
 
-## 🔗 Live Sites
+<details>
+<summary>Mobile Lighthouse 100/100/100/100 &amp; Agentic Browsing 4/4 score</summary>
 
-- **Production**: https://allisons.dev (live channel - main branch)
-- **Staging**: https://allie-portfolio-project--staging-o21oschp.web.app (reflects main branch)
-- **Preview**: Automatic temporary deployments for pull requests
+![PageSpeed Insights mobile score showing 100 across Performance, Accessibility, Best Practices, and SEO plus 4/4 Agentic Browsing](public/images/blog/rebuilding-my-site-after-the-webmcp-win/psi-mobile-100.png)
 
-## ⚡ CI/CD Pipeline
+</details>
 
-Optimized GitHub Actions workflow with intelligent caching and parallel execution:
+## Live Sites
 
+- **Production**: https://allisons.dev (live channel — `main` branch)
+- **Staging**: https://allie-portfolio-project--staging-o21oschp.web.app (reflects `main` branch)
+- **Preview**: Automatic temporary Firebase preview channels for pull requests
+
+## CI/CD Pipeline
+
+```text
+Pull Requests  ──► Content-only fast path or full typecheck/lint + Firebase preview channel
+Main branch    ──► Staging deploy + Production deployment
+Manual trigger ──► Optional redeploy of any ref
 ```
-📝 Pull Requests    → 🔍 Preview channels (7-day auto-expiry)
-🔄 Main branch      → 🧪 Staging environment + 🚀 Production deployment
-🕹️ Manual dispatch  → 🔁 Optional redeploy of any ref
-```
 
-**Pipeline Features:**
+## Contributing
 
-- **🚀 Smart Caching** - pnpm store and node_modules with cache restoration
-- **⚡ Parallel Execution** - typecheck, lint, and build jobs run concurrently
-- **🔒 Environment Protection** - Staging and production use protected environments
-- **🎯 Channel Isolation** - Firebase hosting channels provide URL isolation
-- **📊 Status Monitoring** - Real-time deployment status via GitHub badges
+Bug reports are the most useful contribution: open an [issue](https://github.com/alliecatowo/portfolio/issues/new/choose). For code changes, see [CONTRIBUTING.md](./CONTRIBUTING.md) for setup and CI checks. Everyone taking part is expected to follow the [Code of Conduct](./CODE_OF_CONDUCT.md), and security problems go through [private vulnerability reporting](./SECURITY.md).
 
-## 🤝 Contributing
-
-Bug reports are the most useful contribution: open an [issue](https://github.com/alliecatowo/portfolio/issues/new/choose). For code changes, see [CONTRIBUTING.md](./CONTRIBUTING.md) for the setup and the checks CI runs. Everyone taking part is expected to follow the [Code of Conduct](./CODE_OF_CONDUCT.md), and security problems go through [private vulnerability reporting](./SECURITY.md).
-
-## 📄 License
+## License
 
 This repository is dual-licensed:
 
 - **Source code** is licensed under the [MIT License](./LICENSE).
 - **Content** (`content/` blog posts, project write-ups and page copy, plus personal images and media in `public/` such as photos, the avatar, project captures and OG images) is licensed under [CC BY-NC-ND 4.0](./LICENSE-CONTENT). Please don't republish or adapt the writing.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
-Built with love using amazing open-source technologies and tools from the Vue, Nuxt, and broader web development community.
+Built with amazing open-source technologies and tools from the Vue, Nuxt, and broader web development community.
