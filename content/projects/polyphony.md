@@ -1,12 +1,14 @@
 ---
 title: Polyphony
 date: 2026-05-15
-description: "A GitHub-native port of OpenAI's Symphony: an Elixir/OTP orchestrator that turns GitHub Project issues into isolated Codex runs and PRs."
+description: "Polyphony turns GitHub Project issues into isolated, autonomous Codex runs: an Elixir/OTP orchestrator derived from OpenAI's Symphony."
 featured: false
 github: https://github.com/alliecatowo/polyphony
 group: agent-systems-devtools
+image: /images/projects/polyphony/card.webp
+imageAlt: The Patches pull request list on GitHub, showing merged pull requests opened between August 30 and September 1, 2026
 slug: polyphony
-status: draft
+status: published
 tags:
   - agents
   - orchestration
@@ -23,16 +25,26 @@ technologies:
   - systemd
 ---
 
-**Symphony, but the tracker is GitHub.**
+**Manage the work instead of supervising the coding agents.**
 
-OpenAI's [Symphony](https://github.com/openai/symphony) is a spec and an Elixir reference service that polls a Linear board, gives each issue its own workspace, and runs a Codex agent in each one. Polyphony is Allison's port of it to GitHub: Issues, Project fields and statuses, labels, PRs, checks and merge state become the tracker and the source of truth, and each run's plan, run log, decisions, evidence and handoff are committed under `docs/issues/<id>/` next to the code. The orchestrator design, the spec and the Linear version are upstream's; the GitHub tracker, webhook, gateway and delivery modules are new.
+Polyphony turns project work into isolated, autonomous implementation runs. It is a GitHub implementation of the orchestration spec from OpenAI's [Symphony](https://github.com/openai/symphony), and it is derived from Symphony's code: watch tracker work, give each issue its own workspace, run a Codex agent in it, validate the outcome and hand off through a pull request.
 
-## Running it for real
+## Why GitHub is the tracker
 
-From 29 August to 1 September 2026 she pointed it at [Patches](/projects/patches/), unattended. The first run fell over: about 33 minutes went into exhausting GitHub's GraphQL quota, because quota errors fed a retry loop that the rate-limit circuit breaker didn't cover. She wrote an audit of that run, tracing the loop to exact line ranges, and then spent three days on bounding and isolation: one shared rate-limit gate for every request, token and turn budgets, per-worker Codex config and sockets kept apart from her own interactive setup, atomic worker slots, durable recovery on restart, and a systemd watchdog.
+Issues, Project fields, labels, milestones, pull requests, reviews, checks and merge state are already where the code lives, so orchestration state and engineering state sit in one place. It also avoids Linear's free-tier limits under high-volume agent work. Each run keeps a plan, run log, decisions, evidence and handoff under `docs/issues/<issue-id>/` in the repo.
 
-The result, stated plainly: 28 PRs opened against Patches from Polyphony branches between 30 August and 1 September, and 20 of them merged. That's a small slice of Patches' history, not the thing that built it.
+The repo ships a language-agnostic `SPEC.md`, so you can have a coding agent build your own implementation, and an Elixir reference service that polls GitHub, runs Codex App Server in each workspace and takes its policy from a versioned `WORKFLOW.md`.
+
+## A run against Patches
+
+In late August 2026 Allison pointed it at [Patches](/projects/patches/). An audit of the run dated August 29 records about 33 minutes spent repeatedly exhausting GitHub's GraphQL quota, because quota errors turned into worker failures and retries that got around the rate-limit circuit breaker. The work that followed, August 30 to September 1, added a shared rate-limit gate, tighter token and turn budgets, isolated Codex config and sockets per worker, atomic worker slots, restart recovery and a systemd watchdog.
+
+Polyphony branches opened 28 pull requests against Patches between August 30 and September 1, and 20 of them merged. That runtime work is on the [`feat/patches-autonomous-runtime`](https://github.com/alliecatowo/polyphony/tree/feat/patches-autonomous-runtime) branch and is not merged into main.
+
+![Merged pull request 471 on Patches, from the branch agent/polyphony-\_459, describing token use observed during a live Polyphony run](/images/projects/polyphony/pr.webp)
+
+*One of those pull requests.*
 
 ## Status
 
-An engineering preview for trusted environments, Apache-2.0 (upstream's license; credit to OpenAI and Symphony's authors). The runtime work lives on the `feat/patches-autonomous-runtime` branch.
+An engineering preview for trusted environments, under Apache-2.0. Credit for the spec design and the code it started from goes to OpenAI and Symphony's authors.
