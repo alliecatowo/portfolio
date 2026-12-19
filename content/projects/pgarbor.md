@@ -44,7 +44,7 @@ The project's October 15, 2026 status report is blunt about where that leaves it
 
 ## How it's built
 
-Fifteen crates split the work: storage, a deterministic fault injector for torn writes, lost fsyncs and full disks, branches, transactions, types, catalog, parser, planner, executor, wire server, CLI, FFI and WASM. A frozen architecture contract and per-crate contracts live under `contracts/`. Since December 17, 2026, pull requests have also been reviewed by [ApprovaBot](/projects/approvabot).
+Fifteen crates split the work: storage, a deterministic fault injector for torn writes, lost fsyncs and full disks, branches, transactions, types, catalog, parser, planner, executor, wire server, CLI, FFI and WASM. A frozen architecture contract and per-crate contracts live under `contracts/`. Since December 17, 2026, pull requests have also been reviewed by [ApprovaBot](/projects/approvabot/).
 
 ## Status
 

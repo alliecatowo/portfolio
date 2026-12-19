@@ -44,4 +44,4 @@ Clean runs and informational notes produce no comment. New actionable findings l
 
 ## Status
 
-Prerelease: v0.1.0 (a report-only pilot) and v0.2.0-rc.1 and rc.2 were cut on December 17, 2026, the day the repo was created, across 27 commits. The repo has 290 offline `unittest` methods covering policy, diff parsing, sanitization, the comment publisher and workflow security, plus an evaluation corpus. ApprovaBot reviews pull requests in its own repo and on [PGArbor](/projects/pgarbor). Source is on [GitHub](https://github.com/alliecatowo/claude-review-gate-action).
+Prerelease: v0.1.0 (a report-only pilot) and v0.2.0-rc.1 and rc.2 were cut on December 17, 2026, the day the repo was created, across 27 commits. The repo has 290 offline `unittest` methods covering policy, diff parsing, sanitization, the comment publisher and workflow security, plus an evaluation corpus. ApprovaBot reviews pull requests in its own repo and on [PGArbor](/projects/pgarbor/). Source is on [GitHub](https://github.com/alliecatowo/claude-review-gate-action).
