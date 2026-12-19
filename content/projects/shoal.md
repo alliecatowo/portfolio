@@ -36,7 +36,7 @@ technologies:
 
 **Structure all the way down.**
 
-Shoal is a shell where command output stays typed, so neither a human nor an AI agent has to scrape terminal text to find out what happened. Commands and expressions produce values (tables, sizes, durations, paths, outcomes) instead of bytes. It's a 22-crate Rust workspace, built in an intense sprint in July 2026.
+Shoal is a shell where command output stays typed, so neither a human nor an AI agent has to scrape terminal text to find out what happened. Commands and expressions produce values (tables, sizes, durations, paths, outcomes) instead of bytes. It's written in Rust, built in an intense sprint in July 2026 and released as a single crate since October.
 
 ::demo-video
 ---
@@ -80,7 +80,7 @@ There is no `|` operator at all. Type one and the shell teaches you its model in
 
 **Reef** resolves tools through project and user scopes instead of ambient `PATH`. A lockfile records each executable's blake3 content hash, drift is detected, and `which` shows the whole resolution chain. `PATH` becomes an output: for legacy programs that search it themselves, Shoal builds a content-addressed view of symlinks.
 
-**Leash** is a per-principal capability policy in TOML covering network, process spawning, environment, secrets and filesystem globs. The effects of a command are planned before anything runs, approval and apply are separate steps, and filesystem grants are enforced by the OS through Landlock on Linux or Seatbelt on macOS. The caveats are the project's own: on `main` only the filesystem is OS-enforced (network rules are checked by policy only), and one kernel isn't a multi-tenant boundary.
+**Leash** is a per-principal capability policy in TOML covering network, process spawning, environment, secrets and filesystem globs. The effects of a command are planned before anything runs, approval and apply are separate steps, and filesystem grants are enforced by the OS through Landlock on Linux or Seatbelt on macOS. The caveats are the project's own: coarse network denial is enforced on newer Linux kernels and macOS, but host and port allowlists are only checked by policy, and one kernel isn't a multi-tenant boundary.
 
 ## Built for agents
 
@@ -97,6 +97,6 @@ A long-lived kernel serves named sessions over JSON-RPC, and an MCP facade gives
 
 ## Status
 
-Shoal is a pre-release preview, in the project's own words "a substantial, working preview", not a login shell you'd switch to tomorrow. It's Unix-only and has been quiet since July 2026. v0.1.3 ships prebuilt Linux and macOS binaries on the [releases page](https://github.com/alliecatowo/shoal/releases) and in Homebrew (`brew install alliecatowo/tap/shoal`); it isn't on crates.io, since the `shoal` crate name belongs to an unrelated project. It also audited itself: the [status page](https://alliecatowo.github.io/shoal/docs/status-limits/) lists two open P0 findings on `main`, unauthenticated plan approval and plan-reference collisions. Fixes exist on an unmerged hardening branch but haven't shipped. Dual-licensed MIT or Apache-2.0.
+Shoal is pre-release and not ready to replace a login shell. It's Unix-only. v0.2.1 (December 18, 2026) ships prebuilt Linux and macOS binaries on the [releases page](https://github.com/alliecatowo/shoal/releases), in Homebrew (`brew install alliecatowo/tap/shoal`) and on crates.io as [`shoal-sh`](https://crates.io/crates/shoal-sh), since the `shoal` name belongs to an unrelated project. October's releases hardened the sandbox, policy and kernel paths. The first audit's P0 findings are closed and covered by adversarial tests, and the [status page](https://alliecatowo.github.io/shoal/docs/status-limits/) lists what's still open. Dual-licensed MIT or Apache-2.0.
 
 Shoal sits next to [Lumen](/projects/lumen/) and [puml](/projects/puml/) as part of a small run of Rust language and runtime projects: typed structure over text, parsers and compilers, and output agents can actually consume.
