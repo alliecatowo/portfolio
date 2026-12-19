@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
-import { defineContentConfig, defineCollection, z } from '@nuxt/content'
+import { defineContentConfig, defineCollection } from '@nuxt/content'
+import { z } from 'zod/v3'
 
 // Drafts stay in content/ for dev preview, Studio and `validate:content`, but production
 // builds leave them out of their collection entirely. Filtering at query time isn't enough:
