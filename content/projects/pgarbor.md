@@ -48,4 +48,4 @@ Fifteen crates split the work: storage, a deterministic fault injector for torn 
 
 ## Status
 
-Pre-alpha, 139 commits since October 14, 2026. Dual-licensed under Apache-2.0 or MIT. Not affiliated with or endorsed by the PostgreSQL project. Source is on [GitHub](https://github.com/alliecatowo/pgarbor).
+Pre-alpha. The second source snapshot, [v0.1.0-pre-alpha.2](https://github.com/alliecatowo/pgarbor/releases/tag/v0.1.0-pre-alpha.2) (December 18, 2026), fixes macOS data-safety bugs and gaps in `dump`, and runs the Rust tests on Linux and macOS in CI. It ships no binaries, and the compatibility figures above weren't re-measured for it. Dual-licensed under Apache-2.0 or MIT. Not affiliated with or endorsed by the PostgreSQL project. Source is on [GitHub](https://github.com/alliecatowo/pgarbor).

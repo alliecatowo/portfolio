@@ -96,6 +96,6 @@ Allison built Patches solo, with a documented AI-agent harness, in about two wee
 
 ## Try it
 
-The [web app](https://patches-web.pages.dev) has a **Try the demo** button that opens a private sandbox account for an hour, with three fictional friends already messaging you; real accounts on the live node are still invite-only. The [docs site](https://patches-site.pages.dev) is open to everyone, and the MIT-licensed source runs locally with `mise run setup && mise run server && mise run tui`. Six alpha pre-releases of the terminal client are on the [releases page](https://github.com/alliecatowo/patches/releases).
+The [web app](https://patches-web.pages.dev) has a **Try the demo** button that opens a private sandbox account for an hour, with three fictional friends already messaging you; real accounts on the live node are still invite-only. The [docs site](https://patches-site.pages.dev) is open to everyone, and the MIT-licensed source runs locally with `mise run setup && mise run server && mise run tui`. Eight alpha pre-releases of the terminal client, the latest v0.1.0-alpha.8 (December 18, 2026), are on the [releases page](https://github.com/alliecatowo/patches/releases).
 
 ![Patches web sign-in with password, passkey, GitHub, and approve-from-terminal options.](/images/projects/patches/web-login.webp)
