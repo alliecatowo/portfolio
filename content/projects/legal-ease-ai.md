@@ -72,7 +72,7 @@ The current app is a **Nuxt 4 dashboard** (Nuxt UI, Firebase Auth and Firestore)
 - **Summaries** generated with Gemini 2.5 Flash.
 - **Hybrid retrieval** combining keyword and vector search in Qdrant Cloud.
 - **Document extraction** through a provider registry that includes a Docling service.
-- **A separate landing and docs site** (Nuxt Content on GitHub Pages) at legal-ease.app. The app itself is not hosted publicly; the demo link is the landing page.
+- **A separate landing and docs site** (Nuxt Content on GitHub Pages) at legal-ease.app. The app itself is not hosted publicly; the demo link is the landing page, which still describes the earlier self-hosted design.
 
 Because this version sends audio and text to Google Cloud services, it is not an air-gapped tool; the earlier self-hosted architecture is the one built for that.
 

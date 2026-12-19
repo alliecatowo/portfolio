@@ -33,7 +33,7 @@ technologies:
 ## Overview
 
 I love split boards and pointing modules, but the Holykeebs QMK tree lagged behind on **Vial** support.
-So I forked it, integrated Vial cleanly, kept **all** of Holykeebs’ pointer drivers (trackball, touchpad, trackpoint), and layered on **automation**: CI builds, release artifacts, keymap diagrams, and versioned tags. The result is a keyboard firmware that **just works** for Lily58 (and friends), with real-time configuration and zero drama.
+So I forked it, integrated Vial cleanly, kept **all** of Holykeebs’ pointer drivers (trackball, touchpad, trackpoint), and layered on **automation**: CI builds, release artifacts, and versioned tags. The result is Vial firmware for the Lily58. The first prebuilt release (v0.1.0) is a pre-release: it covers a trackball + TPS43 pair and hasn't been flashed on hardware yet.
 
 ---
 
@@ -52,7 +52,7 @@ A maintained fork that backports and wires **Vial** into the Holykeebs tree whil
 **What I built**
 
 - **Vial core integration** (protocol, keycodes, defs, `.vil`) with **VIA compatibility** kept intact.
-- **Automated GitHub Actions**: build all variants, attach artifacts to releases, generate keymap diagrams, changelog on tag.
+- **Automated GitHub Actions**: build the trackball + TPS43 pair, attach it to tagged releases, regenerate the Azoteq call graph and keep a changelog.
 - **Memory footprint tuning** for RP2040 targets (Vial + pointers without blowing flash).
 - **Build script** for common combos (dual devices, left/right halves, debug vs release).
 - **Prebuilt firmware** so non-devs can drag-and-drop `.uf2` and go.
@@ -69,8 +69,7 @@ A maintained fork that backports and wires **Vial** into the Holykeebs tree whil
   - Dual-pointer configs
 - ✅ **VIA compatible** (for folks who prefer VIA)
 - ✅ **Automated builds & releases** (Actions)
-- ✅ **Keymap diagram autogeneration**
-- ✅ **Debug + standard firmware flavors**
+- ✅ **Debug + standard firmware flavors** (debug builds from source)
 
 ![A Graphviz call graph of the Azoteq IQS5xx touchpad driver, from azoteq\_iqs5xx\_init and azoteq\_iqs5xx\_get\_report down to the I2C register reads and writes.](/images/projects/lily58-holy-keebs-qmk-fork/azoteq-callgraph.webp)
 
@@ -93,15 +92,15 @@ A maintained fork that backports and wires **Vial** into the Holykeebs tree whil
 
 - **One-click firmware**: grab the right `.uf2` from Releases and flash both halves.
 - **Real-time tuning**: open Vial → edit layers, macros, pointer settings live.
-- **Predictable releases**: tag `vX.Y.Z` → CI builds everything and publishes.
-- **Portable**: no local toolchain unless you’re hacking internals.
+- **Predictable releases**: tag `vX.Y.Z` → CI builds the release pair and publishes it.
+- **Portable**: no local toolchain for the released trackball + TPS43 pair; other pointer setups need a local build.
 
 ---
 
 ## Impact
 
 - Made advanced **pointer + split** setups accessible to non-compilers.
-- Reduced “it doesn’t detect in Vial” support churn by shipping the **correct** images.
+- Reduced “it doesn’t detect in Vial” support churn by naming each build for its pointing device.
 - Standardized release hygiene for a niche but passionate hardware community.
 
 ---

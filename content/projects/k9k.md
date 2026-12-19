@@ -53,7 +53,7 @@ It covers live list and watch across built-in resources and CRDs, logs, a real S
 
 ## Status
 
-K9k was built over 7 and 8 August 2026: 90 commits, with CI (Go race tests on Linux and the macOS 26 app build) green on the last push. A parity ledger pins K9s to a specific commit and maps every capability against K9s source; all 30 rows are still marked Partial, because "Complete" requires the full workflow plus an automated test. It's still pre-release. v0.2.1 (December 18, 2026) ships an Apple Silicon build that is only ad-hoc signed, not Developer ID signed or notarized:
+K9k was built over 7 and 8 August 2026: 90 commits, with CI (Go race tests on Linux and the macOS 26 app build) green on the last push. A parity ledger pins K9s to a specific commit and maps every capability against K9s source; all 30 rows are still marked Partial, because "Complete" requires the full workflow plus an automated test. It's still pre-release. v0.2.2 (December 19, 2026) ships an Apple Silicon build that is only ad-hoc signed, not Developer ID signed or notarized:
 
 ```sh
 brew install --cask alliecatowo/tap/k9k

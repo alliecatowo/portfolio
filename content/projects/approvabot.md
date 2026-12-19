@@ -3,6 +3,7 @@ title: ApprovaBot
 date: 2026-12-17
 description: "A hosted GitHub App that runs Claude Code on each pull request and leaves a review that counts: it approves, or asks for changes."
 featured: false
+github: https://github.com/alliecatowo/approvabot
 group: agent-systems-devtools
 image: /images/projects/approvabot/card.webp
 imageAlt: "A GitHub review by approvabot requesting changes: 4 issues on 8 files, with an Important finding about an unpatched copy path and a smaller Nit."
@@ -42,4 +43,4 @@ The webhook lands on a Vercel function, which starts a throwaway Vercel Sandbox 
 
 ## Status
 
-ApprovaBot began on December 17, 2026 as a [GitHub Actions reviewer](https://github.com/alliecatowo/claude-review-gate-action) that could only comment. A day later it became a hosted App, and then its reviews started counting. It reviews pull requests across Allison's repositories, including [this site](https://github.com/alliecatowo/portfolio), [PGArbor](/projects/pgarbor/) and [Glassy](/projects/glassy/). The hosted App's source isn't public; the link above is to the earlier Actions version.
+ApprovaBot began on December 17, 2026 as a [GitHub Actions reviewer](https://github.com/alliecatowo/claude-review-gate-action) that could only comment. A day later it became a hosted App, and then its reviews started counting. It reviews pull requests across Allison's repositories, including [this site](https://github.com/alliecatowo/portfolio), [PGArbor](/projects/pgarbor/) and [Glassy](/projects/glassy/). The [hosted App's source](https://github.com/alliecatowo/approvabot) is on GitHub under MIT or Apache-2.0; the change that lets its reviews count is still in an [open pull request](https://github.com/alliecatowo/approvabot/pull/25).

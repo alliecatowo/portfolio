@@ -59,4 +59,4 @@ Beyond viewing, there are nine commands in all, including a hotkey-friendly quic
 
 ## Status
 
-Allison built it in one evening in March 2026 (45 commits), and it's tagged 1.0.0 with lint and build CI green. It is not on the Raycast Store, so for now it runs from source in Raycast's developer mode on macOS, with a separate `npm install` for the USB helpers. The [source is on GitHub](https://github.com/alliecatowo/raycast-keyboard-layout); there's no license yet.
+Allison built it in one evening in March 2026 (45 commits); the changelog calls that 1.0.0, and lint and build CI are green. It is not on the Raycast Store, so for now it runs from source in Raycast's developer mode on macOS, and it fetches its USB helpers the first time you read a board (you need Node.js and npm). The [source is on GitHub](https://github.com/alliecatowo/raycast-keyboard-layout), under the MIT license.

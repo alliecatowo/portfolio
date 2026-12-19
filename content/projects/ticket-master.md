@@ -97,7 +97,7 @@ The same state feeds several front ends: the terminal UI; `tm serve`, an axum RE
 
 ## It benchmarks itself, and publishes the losses
 
-`cargo xtask bench-cross` runs the same fixtures through `tm` and opencode. The fixtures are real issues from projects like ripgrep, click, requests, cobra, ky and Hugo, and a check script confirms each one's test fails before the reference patch and passes after it. The scoreboards live in the repo, and they aren't flattering. In every recorded trial `tm` scored at or below opencode, tying at best. The latest pass had `tm` solving 0 of 3 to opencode's 2 of 3, on about 5.6 times the tokens. The last few days of commits are the tuning loop that came out of those numbers. A benchmark you only publish when you win doesn't tell you much.
+`cargo xtask bench-cross` runs the same fixtures through `tm` and opencode. The fixtures are real issues from projects like ripgrep, click, requests, cobra, ky and Hugo, and a check script confirms each one's test fails before the reference patch and passes after it. The scoreboards live in the repo, and they aren't flattering. In every recorded trial `tm` scored at or below opencode, tying at best. The latest pass had `tm` solving 0 of 3 to opencode's 2 of 3, on about 5.6 times the tokens. The last few days of that sprint were the tuning loop that came out of those numbers. A benchmark you only publish when you win doesn't tell you much.
 
 ## How it was built
 
@@ -105,7 +105,7 @@ About 858 commits in two weeks (September 15 to 29, 2026), which Allison directe
 
 ## Status and trying it
 
-v0.2.0 (December 18, 2026) is the current release, with prebuilt `tm` binaries for Linux and macOS (x86\_64 and arm64), each with a checksum, on the [release page](https://github.com/alliecatowo/ticket-master/releases/tag/v0.2.0). The Homebrew formula tracks it. v0.2.0 is mostly about surviving interruptions: review drafts and evidence come back after a server restart, expired leases are recovered after a crash, shutdown drains the server and workers, and the terminal is restored properly after resume. You can also review submitted tickets and their evidence from VS Code. It isn't on crates.io, because the workspace's internal crate names aren't free there. There's a [docs site](https://alliecatowo.github.io/ticket-master/) and a [browser demo](https://alliecatowo.github.io/ticket-master/demo/) of the accept and dispatch flow.
+v0.2.1 (December 19, 2026) is the current release, with prebuilt `tm` binaries for Linux and macOS (x86\_64 and arm64), each with a checksum, on the [release page](https://github.com/alliecatowo/ticket-master/releases/tag/v0.2.1). The Homebrew formula tracks it. v0.2.0 was mostly about surviving interruptions: review drafts and evidence come back after a server restart, expired leases are recovered after a crash, shutdown drains the server and workers, and the terminal is restored properly after resume. You can also review submitted tickets and their evidence from VS Code. It isn't on crates.io, because the workspace's internal crate names aren't free there. There's a [docs site](https://alliecatowo.github.io/ticket-master/) and a [browser demo](https://alliecatowo.github.io/ticket-master/demo/) of the accept and dispatch flow.
 
 ```sh
 brew install alliecatowo/tap/ticket-master   # installs the tm CLI

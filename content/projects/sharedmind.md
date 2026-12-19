@@ -44,6 +44,6 @@ One Cloudflare Worker serves a static Next.js export and a same-origin Hono API 
 
 ## Status
 
-SharedMind is early and moving fast. The ChatGPT plugin is at 0.12.0 on [GitHub Releases](https://github.com/alliecatowo/sharedmind/releases), installed through the project's own setup guide or as a Codex plugin marketplace straight from the repo. Its verification record logs which flows have been exercised on real ChatGPT accounts and which have only run on staging or in tests.
+SharedMind is early and moving fast. The ChatGPT plugin is at 0.12.0 on [GitHub Releases](https://github.com/alliecatowo/sharedmind/releases), installed through the project's own setup guide; installing from the repo as a Codex plugin marketplace tracks `main`, which is already at 0.13.0. Its verification record logs which flows have been exercised on real ChatGPT accounts and which have only run on staging or in tests.
 
 Built December 1–7, 2026: 359 commits, about 586 test cases (422 TypeScript, 164 Python). Source is on [GitHub](https://github.com/alliecatowo/sharedmind), dual-licensed MIT or Apache-2.0. The [interactive sample project](https://sharedmind.alliecatowo.workers.dev/sample-project/) runs in your browser without an account.
