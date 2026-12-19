@@ -40,6 +40,6 @@ The design docs are the most opinionated part. The provider model says shared UI
 
 ## Status, honestly
 
-Needs some TLC. Allison built it over four days in March 2026 (167 commits), and it stopped partway through a rebuild. The canonical roadmap is a 100-task plan to move the app onto native macOS structures (split views, tables, inspectors), and the project's own generated audit, which warns it may be stale, lists open bugs where text fields lose keystrokes to a shortcut router and sidebar rows don't respond to clicks. The same audit rates agent conversations, the Intent board, Git and the agent providers as working, Review as partial, and Ship as a stub. The anti-stub "truth matrix" that is meant to list every visible control still has no rows. There are no screenshots, releases or CI yet, and it needs Xcode to build.
+Needs some TLC. Allison built it over four days in March 2026 (167 commits), and it stopped partway through a rebuild. The canonical roadmap is a 100-task plan to move the app onto native macOS structures (split views, tables, inspectors), and the project's own generated audit, which warns it may be stale, lists open bugs where text fields lose keystrokes to a shortcut router and sidebar rows don't respond to clicks. The same audit rates agent conversations, the Intent board, Git and the agent providers as working, Review as partial, and Ship as a stub. The anti-stub "truth matrix" that is meant to list every visible control still has no rows. CI tests the Swift packages, but there are no releases yet, and it needs Xcode to build.
 
-The [source is on GitHub](https://github.com/alliecatowo/anvil), with no license yet.
+The [source is on GitHub](https://github.com/alliecatowo/anvil), under the MIT license.

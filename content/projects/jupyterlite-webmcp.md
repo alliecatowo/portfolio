@@ -107,7 +107,7 @@ By default an edit applies immediately, guarded by the source hash. Flip the Age
 
 ## Where it runs
 
-The same package installs into JupyterLite, a JupyterLab 4.6 server and a Notebook 7 server with no code changes. The live demo is JupyterLite, where everything, including the Pyodide kernel, runs in the browser tab. CI runs 52 Playwright browser tests against that JupyterLite build (plus 300+ unit tests), and the JupyterLab and Notebook 7 installs were checked by hand with a full open, read, update and run round trip. Turn WebMCP off and the notebook, the Agent panel, comments and access controls all keep working; the extension only adds a tool surface.
+The same package installs into JupyterLite, a JupyterLab 4.6 server and a Notebook 7 server with no code changes. The live demo is JupyterLite, where everything, including the Pyodide kernel, runs in the browser tab. CI runs 54 Playwright browser tests against that JupyterLite build (plus 500+ unit tests), and the JupyterLab and Notebook 7 installs were checked by hand with a full open, read, update and run round trip. Turn WebMCP off and the notebook, the Agent panel, comments and access controls all keep working; the extension only adds a tool surface.
 
 It's on PyPI:
 

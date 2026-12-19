@@ -92,7 +92,7 @@ Federation is built as a seam first. By default the server's federation gateway 
 
 ## How it was built
 
-Allison built Patches solo, with a documented AI-agent harness, in about two weeks: 879 commits and roughly 470 pull requests between August 17 and September 1, 2026. It has 40 architecture decision records, scripted VHS recordings and Playwright screenshots so the media can't drift, golden-frame tests for the terminal UI, and EvoMaster contract fuzzing.
+Allison built Patches solo, with a documented AI-agent harness, in about two weeks: 879 commits and roughly 470 pull requests between August 17 and September 1, 2026. It has more than 40 architecture decision records, scripted VHS recordings and Playwright screenshots so the media can't drift, golden-frame tests for the terminal UI, and EvoMaster contract fuzzing.
 
 ## Try it
 

@@ -1,7 +1,7 @@
 ---
 title: AllieCatKeeb Sofle (ZMK Firmware)
 date: 2025-08-30
-description: "ZMK firmware for my wireless Eyelash Sofle split: nice!nano controllers, OLED and RGB support, a dongle variant, and prebuilt firmware from GitHub Actions."
+description: "ZMK firmware for my wireless Eyelash Sofle split: nice!nano controllers, OLED and RGB support, a dongle variant, and GitHub Actions builds (currently failing)."
 featured: false
 github: https://github.com/alliecatowo/zmk-sofle
 group: hardware-homelab
@@ -9,7 +9,7 @@ image: /images/keyboards/rainbow-rgb-split.jpg
 imageAlt: A wireless Sofle split keyboard with rainbow RGB backlighting and a rotary knob, next to a small dongle screen showing battery levels for both halves
 seo:
   title: "AllieCatKeeb Sofle: wireless ZMK split keyboard"
-  description: "ZMK firmware for my wireless Eyelash Sofle split: nice!nano controllers, OLED and RGB support, a dongle variant, and prebuilt firmware from GitHub Actions."
+  description: "ZMK firmware for my wireless Eyelash Sofle split: nice!nano controllers, OLED and RGB support, a dongle variant, and GitHub Actions builds (currently failing)."
 slug: zmk-sofle-hdock-fork
 status: published
 tags:
@@ -45,7 +45,7 @@ ZMK is an incredible ecosystem for custom keyboards but building, flashing, and 
 
 ## Solution
 
-I built a full ZMK development workflow tailored for my **AllieCatKeeb** Sofle, complete with CI/CD, GitBook docs, and prebuilt firmware artifacts.
+I built a full ZMK development workflow tailored for my **AllieCatKeeb** Sofle, with CI/CD and GitBook docs; the firmware build is currently failing, so there are no prebuilt files to download.
 
 Key capabilities:
 
@@ -66,11 +66,10 @@ The goal: a firmware that’s developer-friendly but accessible enough for anyon
 
 ## Challenges
 
-Balancing flexibility with ease-of-use was the hardest part. I needed a firmware pipeline that supported three operating modes, auto-built diagrams, and multiple controller targets all without breaking ZMK’s upstream compatibility. Through trial, error, and automation, I built a CI/CD flow that generates, tests, and publishes firmware automatically whenever keymaps change.
+Balancing flexibility with ease-of-use was the hardest part. I needed a firmware pipeline that supported three operating modes, auto-built diagrams, and multiple controller targets all without breaking ZMK’s upstream compatibility. Through trial, error, and automation, I built a CI/CD flow meant to build firmware whenever keymaps change; as of October 2026 that build is failing.
 
 ## Impact
 
-- Turned firmware flashing into a **one-click process** for users.
 - Reduced firmware release prep time from hours to minutes through automation.
 - Made the Sofle platform more approachable for newcomers to ZMK.
 - Established a maintainable GitBook-based documentation hub for the entire keyboard line.

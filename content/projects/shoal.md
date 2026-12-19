@@ -88,7 +88,7 @@ A long-lived kernel serves named sessions over JSON-RPC, and an MCP facade gives
 
 ## How it's engineered
 
-- A conformance corpus of 1,310 cases in 77 suites is the executable language spec.
+- A conformance corpus of 1,374 cases in 79 suites is the executable language spec.
 - Fuzz targets cover the lexer, the parser and the wire protocol framing.
 - 49 declarative adapters turn the output of existing CLIs like git, docker, kubectl and jq into typed tables.
 - The [docs site](https://alliecatowo.github.io/shoal/) is both a user manual and an architecture atlas with dozens of diagrams.

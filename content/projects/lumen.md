@@ -109,7 +109,7 @@ A language only feels real once it's pleasant to use, so Lumen ships a CLI (`lum
 
 ## How it was built
 
-About 350 commits, most of them in one intense agent-assisted week in February 2026, for roughly 210,000 lines of Rust across a workspace that now publishes four crates (`lumen-cli`, `lumen-compiler`, `lumen-runtime` and `lumen-lsp`). Work that's still on branches, like a hybrid JIT rework and a self-hosted lexer and parser, isn't part of the released language yet, and the package registry's backend isn't deployed.
+About 350 commits, most of them in one intense agent-assisted week in February 2026, for roughly 210,000 lines of Rust across a workspace that now publishes four crates (`lumen-cli`, `lumen-compiler`, `lumen-runtime` and `lumen-lsp`). Work that's still on branches, like a hybrid JIT rework and a self-hosted lexer and parser, isn't part of the released language yet. The package registry is live at [wares.lumen-lang.com](https://wares.lumen-lang.com), though it holds only a handful of packages.
 
 ## Trying it
 

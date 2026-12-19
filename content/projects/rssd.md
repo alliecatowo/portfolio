@@ -79,7 +79,7 @@ The `rss` reader addresses entries by ID prefix, position or path, and `rss tui`
 
 ## How it was built
 
-Spec first, then code, in one evening on 15 September 2026: a 587-line spec and nine commits. Byte-exact captures of seven real feeds (including the GitHub blog, go.dev, Hacker News and xkcd) plus a local fixture server mean the whole thing runs with no network. The README counts about 300 tests. It's a small, sharp design exercise rather than a daily-driver reader, and it's on PyPI as [`rssd-fs`](https://pypi.org/project/rssd-fs/) (the `rssd` name there belongs to someone else). It needs Python 3.12 or later (v0.3.0 lowered that from 3.14 only), and v0.3.0 is the current release:
+Spec first, then code, in one evening on 15 September 2026: a 587-line spec and nine commits. Byte-exact captures of seven real feeds (including the GitHub blog, go.dev, Hacker News and xkcd) plus a local fixture server mean the whole thing runs with no network. The repo has about 350 tests. It's a small, sharp design exercise rather than a daily-driver reader, and it's on PyPI as [`rssd-fs`](https://pypi.org/project/rssd-fs/) (the `rssd` name there belongs to someone else). It needs Python 3.12 or later (v0.3.0 lowered that from 3.14 only), and v0.3.0 is the current release:
 
 ```sh
 brew install alliecatowo/tap/rssd     # macOS and Linux, or:

@@ -66,11 +66,11 @@ Self-hosted media setups are powerful but clunky to operate. Adding a movie mean
 Assistarr is a **Next.js** (App Router) application written in **TypeScript**. Chat requests go to a route handler that uses the **Vercel AI SDK** to stream a tool-calling model's responses, and the tools are backed by a plugin layer for each media service.
 
 - **Tool-calling agent**: maps a request to Radarr, Sonarr, Jellyfin, Jellyseerr or qBittorrent API calls through a plugin per service
-- **Hosted model providers**: models are reached through OpenRouter or the Vercel AI Gateway (the repo also includes the AI SDK's Anthropic, Google and OpenAI provider packages); no Ollama or local-model path is wired in
+- **Hosted model providers**: models are reached through OpenRouter, the Vercel AI Gateway, or OpenAI, Anthropic or Google directly; no Ollama or local-model path is wired in
 - **MCP client**: the repo includes an MCP client manager and tool adapter for extra tools
 - **Chat, Discover and Monitor views**: streaming chat, a discovery page and a service-status page, with per-user service settings behind a login (Auth.js)
 - **Storage**: PostgreSQL through Drizzle ORM, with optional Redis for resumable streams
-- **A public demo**: [assistarr.vercel.app](https://assistarr.vercel.app) logs you in as a guest on a made-up library with a scripted assistant, and nothing you do is saved to a real server or can touch real services.
+- **A public demo**: [assistarr.vercel.app](https://assistarr.vercel.app) opens on a landing page, and **Try the demo** signs you in as a guest on a made-up library with a scripted assistant; nothing you do is saved to a real server or can touch real services.
 - **Docker-first**: a `docker-compose.yml` brings up the app and PostgreSQL, with Redis and a media-network profile optional
 
 ---
@@ -83,7 +83,7 @@ The main challenge was designing the tool schema so the model reliably picks the
 
 ## Reflection
 
-Assistarr scratches Allison's own itch: she runs the stack it targets and got tired of tab-switching. It also became a testbed for tool-calling agent design, specifically how to keep an agent grounded when its actions have real consequences, like adding media or touching download queues. Source is on GitHub under Apache-2.0. It started from Vercel's ai-chatbot template (Apache-2.0, Copyright 2024 Vercel, Inc.), and the media-stack plugins, agent tools and UI are Allison's additions on top.
+Assistarr scratches Allison's own itch: she runs the stack it targets and got tired of tab-switching. It also became a testbed for tool-calling agent design, specifically how to keep an agent grounded when its actions have real consequences, like adding media or touching download queues. Source is on GitHub under MIT or Apache-2.0, at your option. It started from Vercel's ai-chatbot template (Apache-2.0, Copyright 2024 Vercel, Inc.), and the media-stack plugins, agent tools and UI are Allison's additions on top.
 
 ---
 
