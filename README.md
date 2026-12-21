@@ -9,7 +9,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](./LICENSE)
 [![Content: CC BY-NC-ND 4.0](https://img.shields.io/badge/content-CC%20BY--NC--ND%204.0-lightgrey.svg)](./LICENSE-CONTENT)
 
-**🚀 [Production](https://allisons.dev) • 🧪 [Staging](https://allie-portfolio-project--staging-o21oschp.web.app)**
+**🚀 [Production](https://allisons.dev) • 🧪 [Staging](https://allie-portfolio-project--staging.web.app)**
 
 _A modern developer portfolio built with Nuxt 4, showcasing software engineering projects and technical expertise._
 
@@ -101,7 +101,7 @@ portfolio/
 ## 🔗 Live Sites
 
 - **Production**: https://allisons.dev (live channel - main branch)
-- **Staging**: https://allie-portfolio-project--staging-o21oschp.web.app (reflects main branch)
+- **Staging**: https://allie-portfolio-project--staging.web.app (updated by manually dispatching the staging workflow for the selected ref)
 - **Preview**: Automatic temporary deployments for pull requests
 
 ## ⚡ CI/CD Pipeline
@@ -110,8 +110,8 @@ Optimized GitHub Actions workflow with intelligent caching and parallel executio
 
 ```
 📝 Pull Requests    → 🔍 Preview channels (7-day auto-expiry)
-🔄 Main branch      → 🧪 Staging environment + 🚀 Production deployment
-🕹️ Manual dispatch  → 🔁 Optional redeploy of any ref
+🔄 Push to main     → 🚀 Production deployment (site-changing paths)
+🕹️ Manual dispatch  → 🧪 Staging deployment; production also accepts an optional ref
 ```
 
 **Pipeline Features:**
