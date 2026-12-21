@@ -16,14 +16,14 @@
             aria-labelledby="reading-speed-label"
             :min="100"
             :max="500"
-            :step="50"
+            :step="25"
             color="primary"
             @update:model-value="(v) => v !== undefined && updateReadingSpeed(v)"
           />
           <div class="flex justify-between text-xs text-muted mt-1">
             <span>Very Slow (100)</span>
             <span>Slow (200)</span>
-            <span>Average (300)</span>
+            <span>Average (225)</span>
             <span>Fast (400)</span>
             <span>Very Fast (500)</span>
           </div>
