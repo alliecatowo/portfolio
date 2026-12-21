@@ -75,7 +75,7 @@ That makes it a natural gate between an agent's proposed command and your workin
 
 ## Status
 
-Built over 14 and 15 May 2026: 12 commits, written with a coding agent and then hardened by hand. MIT. v0.1.0 is out with prebuilt binaries for Linux and macOS, and a Homebrew formula:
+Built over 14 and 15 May 2026: 12 commits, written with a coding agent and then hardened by hand. MIT. v0.1.1 (December 18, 2026) is the current release, with prebuilt binaries for Linux, macOS and Windows, and a Homebrew formula:
 
 ```bash
 brew install alliecatowo/tap/patchrun

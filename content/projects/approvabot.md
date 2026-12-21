@@ -1,47 +1,45 @@
 ---
 title: ApprovaBot
 date: 2026-12-17
-description: A fail-closed GitHub Actions reviewer that ties every Claude review to the exact head and base commits and can never approve or merge. v0.2.0 RC.
+description: "A hosted GitHub App that runs Claude Code on each pull request and leaves a review that counts: it approves, or asks for changes."
 featured: false
-github: https://github.com/alliecatowo/claude-review-gate-action
 group: agent-systems-devtools
 image: /images/projects/approvabot/card.webp
-imageAlt: 'An ApprovaBot review on a pull request: "ApprovaBot: 2 non-blocking findings", with the exact head SHA, what was reviewed, the CI it read, and two Should fix items linked to lines in the docs.'
+imageAlt: "A GitHub review by approvabot requesting changes: 4 issues on 8 files, with an Important finding about an unpatched copy path and a smaller Nit."
 slug: approvabot
 status: published
 tags:
   - developer-tools
-  - github-actions
+  - github-app
   - code-review
   - ai-agents
   - security
 technologies:
-  - Python
-  - GitHub Actions
-  - Claude API
-  - GitHub REST API
+  - TypeScript
+  - GitHub Apps
+  - Claude Code
+  - Vercel Functions
+  - Vercel Sandbox
 ---
 
-**An AI reviewer that can comment on your pull request, and nothing else.**
+**A pull request reviewer whose verdict counts.**
 
-ApprovaBot is a GitHub Actions pull request reviewer built on Claude (the repository is `claude-review-gate-action`). It reads a PR's diff, asks Claude for findings, and posts them as line comments. It is designed around what it is not allowed to do: it never checks out or runs PR code, never approves, never merges, and treats a review as valid only for the exact commits it looked at.
+ApprovaBot is a GitHub App that runs Claude Code's own `/code-review` on a pull request and posts the result as `approvabot[bot]`. If it finds nothing important, it approves. If it does, it requests changes. On a branch that requires a review, that verdict decides whether the pull request can merge.
 
-![An inline ApprovaBot comment on a changed Markdown line: Should fix (low maintainability), hard-coded patch limits may drift from the code, with the reasoning and a suggested fix.](/images/projects/approvabot/inline-finding.webp)
+![An inline ApprovaBot comment on a changed line of Rust, marked Nit: a per-frame check builds the whole selection string, with a suggested cheaper call.](/images/projects/approvabot/inline-finding.webp)
 
-## Exact head, exact base
+*One of the inline comments from a real review on [a Glassy pull request](https://github.com/alliecatowo/glassy/pull/111). The same review requested changes, because the fix for a crash had missed a second copy path.*
 
-Every review is tied to a 40-character head SHA and base SHA. ApprovaBot checks the live PR before and after the model call, and if either commit moved in between, the result is thrown away with a specific reason code such as `HEAD_SHA_MISMATCH_POST`. It fetches the immutable compare diff, cross-checks file and line counts against the PR, and fails closed on truncated, binary or oversized patches rather than reviewing part of a change.
+## Nothing custom in the review
 
-Findings have to be grounded. Each one must cite a changed file, a changed line and verbatim evidence from the diff at that line, or the run fails with `INVALID_FINDING_EVIDENCE`. Output is sanitized against raw HTML, external links, `@mentions`, bidi overrides and secret patterns before anything is posted.
+There is no prompt of its own, config file or finding cap. ApprovaBot runs the built-in review, on Claude Sonnet 5.5, over the pull request's commits, so it reads the repository and follows its `CLAUDE.md` and `REVIEW.md` the way it would on a developer's machine. Inline comments go on the changed lines, and anything that doesn't fit a line goes in the review body.
 
-## Privilege-separated jobs
+It reviews same-repository pull requests when they are opened, pushed to, reopened or marked ready. Drafts and forks are skipped, and `@approvabot review` runs it again. A push gets a fresh review, the bot's approval of an older commit is dismissed, and findings that are still open count without being posted twice. A run that errors, times out or is superseded submits no review, so a failure never turns into an approval.
 
-The reusable workflow splits into preflight, review and gate jobs. Only the review job sees model credentials, and it has read-only GitHub permissions. Posting is a separate job with write access to PR comments and no model credentials. The engine is pinned by commit SHA and its source is verified against a SHA-256 digest before it runs. The `none` and `mock` providers can never produce a passing verdict.
+## A sandbox with nothing to steal
 
-## Quiet by default
-
-Clean runs and informational notes produce no comment. New actionable findings land on the affected lines, and repeated findings aren't reposted. An owner can opt in to related context by listing up to three public issues or PRs on the first line of the PR body.
+The webhook lands on a Vercel function, which starts a throwaway Vercel Sandbox microVM. The sandbox clones the pull request and runs Claude Code with read and search access only: no edits and no web. It holds no credentials. Its network proxy adds a read-only token for that one repository during the clone and a short-lived Claude token during the review, so neither the pull request's code nor the agent can read them. The function, not the sandbox, posts the review.
 
 ## Status
 
-Prerelease: v0.1.0 (a report-only pilot) and v0.2.0-rc.1 and rc.2 were cut on December 17, 2026, the day the repo was created, across 27 commits. The repo has 290 offline `unittest` methods covering policy, diff parsing, sanitization, the comment publisher and workflow security, plus an evaluation corpus. ApprovaBot reviews pull requests in its own repo and on [PGArbor](/projects/pgarbor). Source is on [GitHub](https://github.com/alliecatowo/claude-review-gate-action).
+ApprovaBot began on December 17, 2026 as a [GitHub Actions reviewer](https://github.com/alliecatowo/claude-review-gate-action) that could only comment. A day later it became a hosted App, and then its reviews started counting. It reviews pull requests across Allison's repositories, including [this site](https://github.com/alliecatowo/portfolio), [PGArbor](/projects/pgarbor/) and [Glassy](/projects/glassy/). The hosted App's source isn't public; the link above is to the earlier Actions version.

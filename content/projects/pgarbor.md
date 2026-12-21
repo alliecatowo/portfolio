@@ -44,8 +44,8 @@ The October 15, 2026 baseline remains useful historical context: 2,154 of 5,837 
 
 ## How it's built
 
-Fifteen crates split the work: storage, a deterministic fault injector for torn writes, lost fsyncs and full disks, branches, transactions, types, catalog, parser, planner, executor, wire server, CLI, FFI and WASM. A frozen architecture contract and per-crate contracts live under `contracts/`. Since December 17, 2026, pull requests have also been reviewed by [ApprovaBot](/projects/approvabot).
+Fifteen crates split the work: storage, a deterministic fault injector for torn writes, lost fsyncs and full disks, branches, transactions, types, catalog, parser, planner, executor, wire server, CLI, FFI and WASM. A frozen architecture contract and per-crate contracts live under `contracts/`. Since December 17, 2026, pull requests have also been reviewed by [ApprovaBot](/projects/approvabot/).
 
 ## Status
 
-Pre-alpha, 139 commits since October 14, 2026. Dual-licensed under Apache-2.0 or MIT. Not affiliated with or endorsed by the PostgreSQL project. Source is on [GitHub](https://github.com/alliecatowo/pgarbor).
+Pre-alpha. The second source snapshot, [v0.1.0-pre-alpha.2](https://github.com/alliecatowo/pgarbor/releases/tag/v0.1.0-pre-alpha.2) (December 18, 2026), fixes macOS data-safety bugs and gaps in `dump`, and runs the Rust tests on Linux and macOS in CI. It ships no binaries. The December compatibility measurement above is for a later local commit, not the source release. Dual-licensed under Apache-2.0 or MIT. Not affiliated with or endorsed by the PostgreSQL project. Source is on [GitHub](https://github.com/alliecatowo/pgarbor).

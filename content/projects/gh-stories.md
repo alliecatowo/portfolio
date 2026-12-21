@@ -68,7 +68,7 @@ It also treats uploads and captions as hostile. Image dimensions are checked fro
 
 ## Status
 
-It went from first commit to v0.1.0 in a single day (September 13, 2026), and v0.5.6 (October 4, 2026) is the current release. MIT licensed. Both clients install today: the CLI with `gh extension install alliecatowo/gh-stories` (or `brew install alliecatowo/tap/gh-stories`), and the extension as a side-loaded build from the [releases page](https://github.com/alliecatowo/gh-stories/releases/latest), since it isn't in any extension store. The site has Chrome and Firefox install cards with "coming soon" store badges that link to the manual-install zips.
+It went from first commit to v0.1.0 in a single day (September 13, 2026), and v0.5.7 (December 18, 2026), mostly dependency updates, is the current release. MIT licensed. Both clients install today: the CLI with `gh extension install alliecatowo/gh-stories` (or `brew install alliecatowo/tap/gh-stories`), and the extension as a side-loaded build from the [releases page](https://github.com/alliecatowo/gh-stories/releases/latest), since it isn't in any extension store. The site has Chrome and Firefox install cards with "coming soon" store badges that link to the manual-install zips.
 
 **The hosted service is experimental and lags the release** (it was running v0.4.1 when last checked), so for dependable use [self-host](https://alliecatowo.github.io/gh-stories/docs/self-hosting/) the backend: a container, PostgreSQL, an S3-compatible bucket and a GitHub OAuth app. To see it without any setup, open the [demo with sample data](https://alliecatowo.github.io/gh-stories/demo/), which runs entirely in the browser with fictional accounts.
 

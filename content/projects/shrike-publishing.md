@@ -2,17 +2,17 @@
 title: Shrike Publishing
 date: 2025-08-30
 demo: https://shrike-publishing.vercel.app
-description: "A Nuxt 4 site for Shrike Publishing, a small tabletop RPG studio: Markdown pages anyone on the team can edit, moved off a paid WordPress plan onto Vercel hosting."
+description: "A Nuxt 4 site for Shrike Publishing, a tabletop RPG company: Markdown content that can be edited in Nuxt Studio, built from the repo and hosted on Vercel."
 featured: false
 github: https://github.com/alliecatowo/shrike-publishing
 group: earlier-work
-image: /images/shrike-publishing/screenshot-2025-10-21-at-00-02-30-blood-neon-shrike-publishing.png
-imageAlt: "The Blood Neon game page on the Shrike Publishing site: cover art beside the title, with the game description, price and gallery links below"
+image: /images/projects/shrike-publishing/card.webp
+imageAlt: "The Shrike Publishing home page: the studio name and introduction above Play the Games and Read the Stories buttons"
 seo:
   title: "Shrike Publishing: Nuxt site for an RPG studio"
-  description: "A Nuxt 4 site for Shrike Publishing, a small tabletop RPG studio: Markdown pages anyone on the team can edit, moved off a paid WordPress plan onto Vercel hosting."
+  description: "A Nuxt 4 site for Shrike Publishing, a tabletop RPG company: Markdown content that can be edited in Nuxt Studio, built from the repo and hosted on Vercel."
 slug: shrike-publishing
-status: draft
+status: published
 tags:
   - nuxt
   - vue
@@ -31,44 +31,19 @@ technologies:
   - Vercel
 ---
 
-*A lightweight, modern web platform for a small tabletop game studio.*
+*The website for a tabletop role-playing game company.*
 
 ## Overview
 
-Shrike Publishing needed a professional, low-maintenance home for their tabletop RPG catalog. Something that looked great, loaded fast, and didn’t bury them in hosting or CMS fees.
+The Shrike Publishing site presents the company's games, stories, artwork and announcements. It is built with **Nuxt 4**, **Vue 3**, **TypeScript** and **Tailwind CSS**, and deployed to Vercel.
 
-So I designed and built a clean site using **Nuxt 4**, **Vue 3**, and **TailwindCSS**, integrated with Nuxt Content for an editor-friendly publishing flow. The result: a website that anyone on their team can update using Markdown, hosted on Vercel.
+## Editing without code
 
-## Problem
+Pages are Markdown files in the repo, edited through **Nuxt Studio**. Saving in Studio commits to GitHub, and Vercel rebuilds and redeploys the site. The repo includes a content editing guide written for non-developers and a handoff guide for whoever maintains it next.
 
-The original website was built on a paid WordPress plan that limited embeds, plugins, and admin control. It was overkill for a small creative studio; they needed something leaner and easier to maintain.
+## Under the hood
 
-The main goals were:
-
-- Remove dependency on closed hosting or recurring subscriptions.
-- Allow non-technical contributors to update pages easily.
-- Preserve fast performance and good SEO for product visibility.
-
-## Solution
-
-Shrike Publishing was rebuilt from the ground up with **Nuxt Content Studio** as the headless CMS.
-
-- **Markdown-driven content** for games, news, and product updates.
-- **TailwindCSS** for rapid design iteration and consistent theming.
-- **TypeScript** for type safety and scalable component patterns.
-- **Vercel hosting** with server-side rendering, prerendered static pages, and Studio edits that commit to the repo and redeploy.
-
-Content lives in Markdown files in the repo (queried through Nuxt Content's built-in SQLite), with a small server route for the newsletter signup, so there is no separate CMS or database service to run.
-
-## Impact
-
-- Enabled non-technical staff to manage and publish updates directly via Markdown.
-- Simplified long-term maintenance — no CMS plugins or updates to babysit.
-
-## Reflection
-
-Shrike was a reminder that simple tech, done well, can be transformative. It doesn’t take a complicated stack to deliver real value — just clean design, predictable tooling, and empathy for the people who’ll maintain it later.
-
-## Tech Stack
-
-**Nuxt 4**, **Vue 3**, **TypeScript**, **TailwindCSS**, **pnpm**, **Nuxt Content Studio**, **Vercel**
+- **Nuxt Content** builds the Markdown into a SQLite database that the pages query, so there is no separate CMS or database service to run.
+- Static pages and game pages are prerendered; the Studio and API routes are server-rendered.
+- A small server route sends newsletter signups to [Loops](https://loops.so/).
+- A migration script converts story pages scraped from the earlier Squarespace site into Markdown.

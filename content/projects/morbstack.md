@@ -1,7 +1,7 @@
 ---
 title: Morbstack
 date: 2026-08-02
-description: "A native macOS Docker Desktop alternative: stock upstream dockerd in one Virtualization.framework VM, a Rust PID 1, and a SwiftUI app. v0.1.0-m0 prerelease."
+description: "A native macOS Docker Desktop alternative: stock upstream dockerd in one Virtualization.framework VM, a Rust PID 1, and a SwiftUI app. v0.1.1-m0 prerelease."
 docs: https://alliecatowo.github.io/morbstack/
 featured: false
 github: https://github.com/alliecatowo/morbstack
@@ -10,7 +10,7 @@ image: /images/projects/morbstack/card.webp
 imageAlt: Morbstack's dark macOS Images view with nginx:alpine selected, showing four images and two container references.
 seo:
   title: "Morbstack: a native macOS Docker Desktop alternative"
-  description: "A native macOS Docker Desktop alternative: stock upstream dockerd in one Virtualization.framework VM, a Rust PID 1, and a SwiftUI app. v0.1.0-m0 prerelease."
+  description: "A native macOS Docker Desktop alternative: stock upstream dockerd in one Virtualization.framework VM, a Rust PID 1, and a SwiftUI app. v0.1.1-m0 prerelease."
 slug: morbstack
 status: published
 tags:
@@ -35,7 +35,11 @@ technologies:
 
 Morbstack is a native macOS app for Apple Silicon that runs the upstream Docker Engine. Instead of reimplementing Docker, it downloads the static `dockerd`, `containerd`, `runc`, `docker` CLI, Compose and Buildx binaries, pins them by hash, and runs them unmodified in one Linux VM on Apple's Virtualization.framework. Everything around the engine is custom: a Rust PID 1 in the guest, a Swift host daemon, the `morb` CLI and a SwiftUI app, with no account and no Electron.
 
-Morbstack is at milestone M0. An Apple Silicon prerelease ZIP (`v0.1.0-m0`) is on [GitHub Releases](https://github.com/alliecatowo/morbstack/releases), or you can build from source.
+Morbstack is at milestone M0. The current Apple Silicon prerelease, `v0.1.1-m0` (December 18, 2026), needs macOS 26 or later. It is ad-hoc signed and not notarized. Install it with Homebrew, take the ZIP from [GitHub Releases](https://github.com/alliecatowo/morbstack/releases), or build from source:
+
+```sh
+brew install --cask alliecatowo/tap/morbstack
+```
 
 ## How it fits together
 
@@ -55,4 +59,4 @@ Leaving is a first-class command. `morb migrate --to` copies images and volumes 
 
 The initial build landed about 490 commits over six days (August 2 to 7, 2026) with four specialized agents: an engine developer, a macOS developer, a parity tester and a taste reviewer. Development included a live parity audit and a "truthfulness pass" to rewrite docs whose claims had outrun the code.
 
-Source is on [GitHub](https://github.com/alliecatowo/morbstack) and documentation is on the [Morbstack docs site](https://alliecatowo.github.io/morbstack/). Apache-2.0 licensed; not affiliated with Docker or OrbStack, despite the name.
+Source is on [GitHub](https://github.com/alliecatowo/morbstack) and documentation is on the [Morbstack docs site](https://alliecatowo.github.io/morbstack/). There are more screenshots and recordings in the [gallery](https://github.com/alliecatowo/morbstack/tree/main/docs/gallery). Apache-2.0 licensed; not affiliated with Docker or OrbStack, despite the name.

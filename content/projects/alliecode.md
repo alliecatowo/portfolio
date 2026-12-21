@@ -54,9 +54,9 @@ The docs also list the largest gaps: the original's very large UI component inve
 
 ## Status
 
-Source is on GitHub under Apache-2.0, started with a single initial commit in April 2026. The first public release, v0.1.0, came out on October 4, 2026. For months the `cmd/ac` entry point that the build scripts refer to was missing from the public repository, because a `.gitignore` rule excluded a path named `ac`, so it could not be built from a fresh checkout. That was fixed before the release, and the release workflow built it and passed.
+Source is on GitHub under Apache-2.0, started with a single initial commit in April 2026. The first public release, v0.1.0, came out on October 4, 2026. For months the `cmd/ac` entry point that the build scripts refer to was missing from the public repository, because a `.gitignore` rule excluded a path named `ac`, so it could not be built from a fresh checkout. That was fixed before the release, and the release workflow built it and passed. v0.1.1 followed on December 18, 2026, with dependency updates and community files.
 
-v0.1.0 has archives for Linux, macOS and Windows (amd64 and arm64), `.deb` and `.rpm` packages for Linux, and a Homebrew formula:
+Each release has archives for Linux, macOS and Windows (amd64 and arm64), `.deb` and `.rpm` packages for Linux, and a Homebrew formula:
 
 ```sh
 brew install alliecatowo/tap/alliecode
