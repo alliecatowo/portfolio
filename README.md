@@ -9,7 +9,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](./LICENSE)
 [![Content: CC BY-NC-ND 4.0](https://img.shields.io/badge/content-CC%20BY--NC--ND%204.0-lightgrey.svg)](./LICENSE-CONTENT)
 
-**🚀 [Production](https://allisons.dev) • 🧪 [Staging](https://allie-portfolio-project--staging-o21oschp.web.app)**
+**🚀 [Production](https://allisons.dev) • 🧪 [Staging](https://allie-portfolio-project--staging.web.app)**
 
 _A modern developer portfolio built with Nuxt 4, showcasing software engineering projects and technical expertise._
 
