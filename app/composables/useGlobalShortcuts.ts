@@ -10,11 +10,6 @@ export const useGlobalShortcuts = () => {
     colorMode.preference = next
   }
 
-  const togglePortfolioType = () => {
-    // Portfolio toggling disabled
-    console.log('Portfolio toggling is disabled')
-  }
-
   const closeActiveModals = () => {
     if (showAccessibilitySettings.value) showAccessibilitySettings.value = false
     if (showShortcutsHelp.value) showShortcutsHelp.value = false
@@ -23,15 +18,6 @@ export const useGlobalShortcuts = () => {
 
   // Register global shortcuts using Nuxt UI defineShortcuts
   defineShortcuts({
-    meta_a: () => {
-      showAccessibilitySettings.value = true
-    },
-    meta_t: () => {
-      toggleColorMode()
-    },
-    meta_s: () => {
-      togglePortfolioType()
-    },
     '?': () => {
       showShortcutsHelp.value = true
     }
@@ -43,7 +29,6 @@ export const useGlobalShortcuts = () => {
     showAccessibilitySettings,
     showShortcutsHelp,
     toggleColorMode,
-    togglePortfolioType,
     closeActiveModals
   }
 }

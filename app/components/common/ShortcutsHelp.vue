@@ -15,18 +15,6 @@
           <div class="flex items-center gap-1"><UKbd value="meta" /><UKbd value="K" /></div>
         </div>
         <div class="flex items-center justify-between border rounded-md p-3">
-          <div class="text-sm">Accessibility settings</div>
-          <div class="flex items-center gap-1"><UKbd value="meta" /><UKbd value="A" /></div>
-        </div>
-        <div class="flex items-center justify-between border rounded-md p-3">
-          <div class="text-sm">Toggle theme</div>
-          <div class="flex items-center gap-1"><UKbd value="meta" /><UKbd value="T" /></div>
-        </div>
-        <div class="flex items-center justify-between border rounded-md p-3">
-          <div class="text-sm">Switch portfolio</div>
-          <div class="flex items-center gap-1"><UKbd value="meta" /><UKbd value="S" /></div>
-        </div>
-        <div class="flex items-center justify-between border rounded-md p-3">
           <div class="text-sm">Close modals</div>
           <div class="flex items-center gap-1"><UKbd value="escape" /></div>
         </div>

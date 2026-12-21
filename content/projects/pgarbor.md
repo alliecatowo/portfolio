@@ -40,7 +40,7 @@ The same engine is reachable several ways: an embedded Rust API, a PostgreSQL wi
 
 The repo's harness holds about 5,800 differential test cases written from the PostgreSQL 18 docs. Their expected outputs are recorded only from a pinned PostgreSQL 18.6 container and never written by hand. Unsupported features fail with SQLSTATE `0A000` and a `pgarbor-unimplemented:` detail instead of guessing.
 
-The project's October 15, 2026 status report is blunt about where that leaves it: 2,154 of 5,837 cases passing (36.90%), with 2,476 Rust workspace tests passing. The rest are mismatches, unsupported features or blocked cases, and the report lists what's unfinished, including full serializable isolation, function bodies and catalog breadth.
+The October 15, 2026 baseline remains useful historical context: 2,154 of 5,837 cases passing (36.90%), with 2,476 Rust workspace tests passing. On December 20, a local baseline measured PGArbor commit `e2677ee8` against those existing PostgreSQL 18.6 recordings: 3,463/5,837 PASS (59.33%), 1,079 MISMATCH, 1,103 UNSUPPORTED, 152 BLOCKED and 40 INVALID\_CASE. The embedded comparison took 17.31 seconds on this Mac, excluding build time. This measures recorded SQL behavior through the embedded comparison harness; it does not establish live PostgreSQL wire-protocol or client compatibility. The remaining cases include unfinished behavior such as full serializable isolation, function bodies and catalog breadth. This is still pre-alpha, not full PostgreSQL parity.
 
 ## How it's built
 
@@ -48,4 +48,4 @@ Fifteen crates split the work: storage, a deterministic fault injector for torn 
 
 ## Status
 
-Pre-alpha. The second source snapshot, [v0.1.0-pre-alpha.2](https://github.com/alliecatowo/pgarbor/releases/tag/v0.1.0-pre-alpha.2) (December 18, 2026), fixes macOS data-safety bugs and gaps in `dump`, and runs the Rust tests on Linux and macOS in CI. It ships no binaries, and the compatibility figures above weren't re-measured for it. Dual-licensed under Apache-2.0 or MIT. Not affiliated with or endorsed by the PostgreSQL project. Source is on [GitHub](https://github.com/alliecatowo/pgarbor).
+Pre-alpha. The second source snapshot, [v0.1.0-pre-alpha.2](https://github.com/alliecatowo/pgarbor/releases/tag/v0.1.0-pre-alpha.2) (December 18, 2026), fixes macOS data-safety bugs and gaps in `dump`, and runs the Rust tests on Linux and macOS in CI. It ships no binaries. The December compatibility measurement above is for a later local commit, not the source release. Dual-licensed under Apache-2.0 or MIT. Not affiliated with or endorsed by the PostgreSQL project. Source is on [GitHub](https://github.com/alliecatowo/pgarbor).

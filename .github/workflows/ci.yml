@@ -238,7 +238,7 @@ jobs:
   # Skipped jobs (content-only PRs skip typecheck/lint) count as passing; failure or cancelled fails it.
   ci-success:
     if: always()
-    needs: [changes, typecheck, lint, validate-content, commitlint]
+    needs: [changes, typecheck, lint, validate-content, commitlint, lighthouse]
     runs-on: ubuntu-latest
     steps:
       - name: Check all jobs

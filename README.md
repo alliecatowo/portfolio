@@ -9,7 +9,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](./LICENSE)
 [![Content: CC BY-NC-ND 4.0](https://img.shields.io/badge/content-CC%20BY--NC--ND%204.0-lightgrey.svg)](./LICENSE-CONTENT)
 
-**[Production](https://allisons.dev) · [Staging](https://allie-portfolio-project--staging-o21oschp.web.app)**
+**[Production](https://allisons.dev) · [Staging](https://allie-portfolio-project--staging.web.app)**
 
 _A developer portfolio built with Nuxt 4, showcasing software engineering projects, blog posts, and WebMCP agentic browsing._
 
@@ -96,15 +96,15 @@ portfolio/
 ## Live Sites
 
 - **Production**: https://allisons.dev (live channel — `main` branch)
-- **Staging**: https://allie-portfolio-project--staging-o21oschp.web.app (reflects `main` branch)
+- **Staging**: https://allie-portfolio-project--staging.web.app (updated by manually dispatching the staging workflow)
 - **Preview**: Automatic temporary Firebase preview channels for pull requests
 
 ## CI/CD Pipeline
 
 ```text
 Pull Requests  ──► Content-only fast path or full typecheck/lint + Firebase preview channel
-Main branch    ──► Staging deploy + Production deployment
-Manual trigger ──► Optional redeploy of any ref
+Push to main   ──► Production deployment (site-changing paths)
+Manual trigger ──► Staging deployment; production accepts an optional ref
 ```
 
 ## Contributing
