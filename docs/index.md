@@ -77,7 +77,7 @@ setup (deps + pnpm cache)
     ↓
 PARALLEL: typecheck, lint, build, test, commitlint
     ↓
-PARALLEL: firebase-preview (PR), firebase-production (production branch)
+PR → Firebase preview; push to main (except ignored documentation/config paths) → production; manual dispatch → staging
 ```
 
 **Features:**
@@ -95,7 +95,8 @@ PARALLEL: firebase-preview (PR), firebase-production (production branch)
 **Channels:**
 
 - **Preview**: Automatic PR deployments to preview channel
-- **Production**: Auto-deploy from `production` branch to live channel
+- **Staging**: Manual `workflow_dispatch` to the `staging` Firebase channel at `https://allie-portfolio-project--staging.web.app`
+- **Production**: Pushes to `main` deploy the live channel when changed paths are not ignored; manual dispatch can deploy an optional ref
 
 **Architecture:**
 
@@ -109,7 +110,8 @@ PARALLEL: firebase-preview (PR), firebase-production (production branch)
 ```
 feature/name → PR → main
      ↓           ↓      ↓
-  preview    CI checks  staging
+  preview    CI checks  production (site paths)
+                         staging (manual dispatch)
 ```
 
 Branches require passing CI checks (parallel typecheck, lint, build).
