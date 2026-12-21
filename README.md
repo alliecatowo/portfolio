@@ -101,7 +101,7 @@ portfolio/
 ## 🔗 Live Sites
 
 - **Production**: https://allisons.dev (live channel - main branch)
-- **Staging**: https://allie-portfolio-project--staging-o21oschp.web.app (reflects main branch)
+- **Staging**: https://allie-portfolio-project--staging.web.app (updated by manually dispatching the staging workflow for the selected ref)
 - **Preview**: Automatic temporary deployments for pull requests
 
 ## ⚡ CI/CD Pipeline
@@ -110,8 +110,8 @@ Optimized GitHub Actions workflow with intelligent caching and parallel executio
 
 ```
 📝 Pull Requests    → 🔍 Preview channels (7-day auto-expiry)
-🔄 Main branch      → 🧪 Staging environment + 🚀 Production deployment
-🕹️ Manual dispatch  → 🔁 Optional redeploy of any ref
+🔄 Push to main     → 🚀 Production deployment (site-changing paths)
+🕹️ Manual dispatch  → 🧪 Staging deployment; production also accepts an optional ref
 ```
 
 **Pipeline Features:**
