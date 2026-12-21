@@ -20,7 +20,7 @@
             color="primary"
             @update:model-value="(v) => v !== undefined && updateReadingSpeed(v)"
           />
-          <div class="flex justify-between text-xs text-muted mt-1">
+          <div class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-muted sm:flex sm:justify-between">
             <span>Very Slow (100)</span>
             <span>Slow (200)</span>
             <span>Average (225)</span>
